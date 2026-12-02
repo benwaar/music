@@ -1,0 +1,127 @@
+{
+  "title": "Ancient Ruins in F# Minor",
+  "tempo": 70,
+  "analysis": {
+    "mood": "dark, mysterious",
+    "style": "harmonic minor",
+    "energy": "calm and restrained",
+    "movement": "arching",
+    "character": "elegant",
+    "imagery": "ancient ruins",
+    "rhythm": "legato"
+  },
+  "notes": [
+    {
+      "note": "Ab3",
+      "beats": 1.0
+    },
+    {
+      "note": "F#3",
+      "beats": 1.0
+    },
+    {
+      "note": "C#4",
+      "beats": 1.0
+    },
+    {
+      "note": "D4",
+      "beats": 1.5
+    },
+    {
+      "note": "A4",
+      "beats": 1.5
+    },
+    {
+      "note": "B4",
+      "beats": 1.5
+    },
+    {
+      "note": "C#5",
+      "beats": 1.0
+    },
+    {
+      "note": "Ab4",
+      "beats": 1.0
+    },
+    {
+      "note": "A4",
+      "beats": 1.0
+    },
+    {
+      "note": "B4",
+      "beats": 1.0
+    },
+    {
+      "note": "D5",
+      "beats": 1.5
+    },
+    {
+      "note": "F5",
+      "beats": 2.0
+    },
+    {
+      "note": "F5",
+      "beats": 1.0
+    },
+    {
+      "note": "F5",
+      "beats": 1.0
+    },
+    {
+      "note": "C#5",
+      "beats": 1.5
+    },
+    {
+      "note": "B4",
+      "beats": 1.0
+    },
+    {
+      "note": "F#4",
+      "beats": 2.0
+    },
+    {
+      "note": "B4",
+      "beats": 2.0
+    },
+    {
+      "note": "A4",
+      "beats": 1.0
+    },
+    {
+      "note": "Ab4",
+      "beats": 1.0
+    },
+    {
+      "note": "Rest",
+      "beats": 0.25
+    },
+    {
+      "note": "Rest",
+      "beats": 0.25
+    },
+    {
+      "note": "Ab4",
+      "beats": 1.0
+    },
+    {
+      "note": "F#4",
+      "beats": 1.0
+    },
+    {
+      "note": "F4",
+      "beats": 1.0
+    },
+    {
+      "note": "D4",
+      "beats": 1.0
+    },
+    {
+      "note": "C#4",
+      "beats": 1.0
+    },
+    {
+      "note": "B3",
+      "beats": 1.0
+    }
+  ]
+}

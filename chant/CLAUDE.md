@@ -58,14 +58,14 @@ python -m pytest                 # 308 tests
 See [NEXT.md](NEXT.md) for current progress.
 
 - **M1** — Dataset: text-to-note-table pairs (complete — 2,684 tracks, 5 formats)
-- **M2** — LoRA adapter for text-conditioned sequence generation (planned — start with Phase A)
-- **M3** — Evaluation pipeline
-- **M4** — Playback and demo
+- **M2** — LoRA adapter for text-conditioned sequence generation (complete — 92.4% quality gate)
+- **M3** — Evaluation pipeline (complete — MIDI render, 3 rounds of quality improvement)
+- **M4** — Playback and demo (complete — end-to-end render, adapter bundled)
 
 ## Working conventions
 
 - No committed data. `_data/` is a symlink to drift's archive.
-- No model checkpoints in the repo. Save to `_data/checkpoints/` locally.
+- LoRA adapter committed to `models/lora_adapter/`. Training checkpoints save to `_data/checkpoints/` locally.
 - One explainer doc per milestone gate — see [explainers/](explainers/).
 - Tests live alongside the module they test.
 - Conventional commits. AI attribution on every commit.

@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# Secrets
+.env
+
+# Claude Code local state
+.claude/projects/
+
+# Downloaded/generated data (reproducible via scripts/)
+_data/
+
+# Built tools (reproducible via scripts/build_tools.sh)
+_tools/
+
+# Training outputs
+checkpoints/
+generated/
+*.npy

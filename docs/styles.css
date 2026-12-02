@@ -292,7 +292,22 @@ a:focus-visible {
 .tree-root {
   font-size: 1rem;
   font-weight: 600;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.tree-explore {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+}
+
+.tree-explore a {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.tree-explore a:hover {
+  color: var(--text-primary);
 }
 
 .tree ul {
@@ -338,8 +353,8 @@ a:focus-visible {
 }
 
 .tree-status.tpp {
-  background-color: rgba(192, 132, 252, 0.15);
-  color: #c084fc;
+  background-color: rgba(100, 116, 139, 0.15);
+  color: #64748b;
 }
 
 .tree-status.drift {
@@ -348,13 +363,13 @@ a:focus-visible {
 }
 
 .tree-status.kaos9 {
-  background-color: rgba(20, 184, 166, 0.15);
-  color: #14b8a6;
+  background-color: rgba(100, 116, 139, 0.15);
+  color: #64748b;
 }
 
 .tree-status.akesi {
-  background-color: rgba(244, 114, 182, 0.15);
-  color: #f472b6;
+  background-color: rgba(100, 116, 139, 0.15);
+  color: #64748b;
 }
 
 .tree-status.chant {
@@ -375,6 +390,11 @@ a:focus-visible {
 .tree-status.bloom {
   background-color: rgba(236, 72, 153, 0.15);
   color: #ec4899;
+}
+
+.tree-status.latent-space {
+  background-color: rgba(100, 116, 139, 0.15);
+  color: #64748b;
 }
 
 .study-table {
@@ -413,14 +433,20 @@ a:focus-visible {
 .study-link.chant { color: #fbbf24; }
 .study-link.prism { color: #a855f7; }
 .study-link.bloom { color: #ec4899; }
-.study-link.akesi { color: #f472b6; }
-.study-link.kaos9 { color: #14b8a6; }
-.study-link.tpp { color: #c084fc; }
+.study-link.akesi { color: #64748b; }
+.study-link.kaos9 { color: #64748b; }
+.study-link.tpp { color: #64748b; }
+.study-link.latent-space { color: #64748b; }
 
 
 
 .tree-status.gap {
   display: none;
+}
+
+.tree-status.prior {
+  background-color: rgba(128, 128, 128, 0.12);
+  color: var(--text-secondary);
 }
 
 a.tree-status {

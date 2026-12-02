@@ -99,11 +99,12 @@
         <tbody>
           <tr><td><a href="https://github.com/benwaar/games" class="study-link akesi">akesi</a></td><td>Classic ML, multi-agent RL</td><td>—</td><td>Regression, clustering, PCA</td></tr>
           <tr><td><a href="https://github.com/benwaar/music/tree/main/beepers" class="study-link eno-state-zx">beepers</a></td><td>1-bit synthesis, Z80 → Rust, MCP, RAG</td><td>Waveform fundamentals</td><td>Signal processing, knowledge engineering</td></tr>
-          <tr><td><a href="https://github.com/benwaar/music/tree/main/bloom" class="study-link bloom">bloom</a></td><td>GAN, domain translation</td><td>Chiptune → production</td><td>Stress testing, synthetic data</td></tr>
+          <tr><td><a href="https://github.com/benwaar/music/tree/main/bloom" class="study-link bloom">bloom</a></td><td>GAN, domain translation, tabular synthesis</td><td>Chiptune → production</td><td>Synthetic data generation (CTGAN, CTAB-GAN)</td></tr>
           <tr><td><a href="https://github.com/benwaar/music/tree/main/chant" class="study-link chant">chant</a></td><td>LoRA, fine-tuning</td><td>Text → music</td><td>Model customisation</td></tr>
           <tr><td><a href="https://github.com/benwaar/music/tree/main/drift" class="study-link drift">drift</a></td><td>Diffusion, U-Net</td><td>Generative audio</td><td>Synthetic data generation</td></tr>
+          <tr><td><a href="latent-space/" class="study-link latent-space">latent-space</a></td><td>Knowledge graphs, D3, interactive learning</td><td>—</td><td>AI/ML concept mapping, gap tracking</td></tr>
           <tr><td><a href="https://github.com/benwaar/games" class="study-link kaos9">lipu</a></td><td>TD learning, deep RL, distillation, quantisation</td><td>—</td><td>Sequence optimisation, edge deployment</td></tr>
-          <tr><td><a href="https://github.com/benwaar/music/tree/main/prism" class="study-link prism">prism</a></td><td>VAE, cross-modal</td><td>Melody ↔ visual</td><td>Fraud detection, segmentation</td></tr>
+          <tr><td><a href="https://github.com/benwaar/music/tree/main/prism" class="study-link prism">prism</a></td><td>VAE, cross-modal, agentic AI</td><td>Melody ↔ visual</td><td>Fraud detection, segmentation, agent-driven pipelines</td></tr>
           <tr><td><a href="https://github.com/benwaar/music/tree/main/signal-hunt" class="study-link signal-hunt">signal-hunt</a></td><td>CNN, RNN, classification</td><td>Sound recognition</td><td>Pattern detection in transactions</td></tr>
           <tr><td><a href="https://github.com/benwaar/tpp" class="study-link tpp">TPP</a></td><td>Transformers, RAG, evals</td><td>—</td><td>LLM tooling, quality gates</td></tr>
         </tbody>
@@ -111,6 +112,7 @@
 
       <div class="tree">
         <h3 class="tree-root">AI Study Tree</h3>
+        <p class="tree-explore"><a href="https://benwaar.github.io/games/latent-space/" target="_blank" rel="noopener">Explore these studies interactively in the 'latent-space' project &rarr;</a></p>
         <ul>
           <li>
             <span class="tree-label">Machine Learning</span>
@@ -137,8 +139,8 @@
                       <li><span class="tree-label">Diffusion</span> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a></li>
                       <li><span class="tree-label">U-Net</span> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a></li>
                       <li><span class="tree-label">Autoencoder / VAE</span> <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a> <span class="tree-detail">VAE, latent spaces, representation learning, cross-modal mapping</span></li>
-                      <li><span class="tree-label">GAN</span> <a href="https://github.com/benwaar/music/tree/main/bloom" class="tree-status bloom" target="_blank" rel="noopener">bloom</a> <span class="tree-detail">CycleGAN, domain translation, style transfer</span></li>
-                      <li><span class="tree-label">GNN</span> <span class="tree-status gap"></span></li>
+                      <li><span class="tree-label">GAN</span> <a href="https://github.com/benwaar/music/tree/main/bloom" class="tree-status bloom" target="_blank" rel="noopener">bloom</a> <span class="tree-detail">CycleGAN, domain translation, style transfer, conditional GAN, CTGAN, tabular synthesis</span></li>
+                      <li><span class="tree-label">GNN</span> <a href="latent-space/" class="tree-status latent-space">Latent Space</a> <span class="tree-detail">knowledge gap — explore via concept graph</span></li>
                     </ul>
                   </li>
                   <li>
@@ -160,7 +162,8 @@
                   <li>
                     <span class="tree-label">Evaluation</span>
                     <a href="https://github.com/benwaar/music/tree/main/signal-hunt" class="tree-status signal-hunt" target="_blank" rel="noopener">signal-hunt</a>
-                    <span class="tree-detail">metrics, loss curves, ROC/AUC, perceptual loss</span>
+                    <a href="https://github.com/benwaar/music/tree/main/bloom" class="tree-status bloom" target="_blank" rel="noopener">bloom</a>
+                    <span class="tree-detail">metrics, loss curves, ROC/AUC, perceptual loss, synthetic data quality (ML utility, statistical similarity, privacy)</span>
                   </li>
                 </ul>
               </li>
@@ -183,19 +186,51 @@
                 <span class="tree-detail">embeddings, FAISS, RAG, MCP server (Rust), ONNX semantic search, evals</span>
               </li>
               <li>
+                <span class="tree-label">Structured Output</span>
+                <a href="https://github.com/benwaar/games" class="tree-status akesi" target="_blank" rel="noopener">akesi</a>
+                <span class="tree-detail">pydantic, instructor, multi-provider LLM, resilient fallback</span>
+              </li>
+              <li>
                 <span class="tree-label">Conversational AI</span>
                 <a href="https://github.com/benwaar/games" class="tree-status akesi" target="_blank" rel="noopener">akesi</a>
                 <span class="tree-detail">LLM chatbot, grounded generation, prompt engineering</span>
               </li>
               <li>
+                <span class="tree-label">Agent Frameworks</span>
+                <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a>
+                <span class="tree-detail">PydanticAI, Strands Agents SDK, tool definitions, agent loops</span>
+              </li>
+              <li>
+                <span class="tree-label">MCP / Tool Servers</span>
+                <a href="https://github.com/benwaar/music/tree/main/beepers" class="tree-status eno-state-zx" target="_blank" rel="noopener">beepers</a>
+                <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a>
+                <span class="tree-detail">Model Context Protocol, tool discovery, ML pipeline as MCP server</span>
+              </li>
+              <li>
                 <span class="tree-label">Agent Memory</span>
-                <span class="tree-status gap"></span>
-                <span class="tree-detail">graph memory, entity resolution, temporal decay</span>
+                <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a>
+                <span class="tree-detail">persistent experiment history, session context, decision memory</span>
+              </li>
+              <li>
+                <span class="tree-label">Multi-agent Orchestration</span>
+                <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a>
+                <a href="https://github.com/benwaar/music/tree/main/bloom" class="tree-status bloom" target="_blank" rel="noopener">bloom</a>
+                <span class="tree-detail">specialised agents, handoff, shared state, orchestrator pattern, prompt-based vs code-based enforcement</span>
+              </li>
+              <li>
+                <span class="tree-label">Agent Observability</span>
+                <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a>
+                <span class="tree-detail">OpenTelemetry tracing, decision audit, agent evaluation</span>
               </li>
               <li>
                 <span class="tree-label">LLM-as-Debugger</span>
                 <span class="tree-status gap"></span>
                 <span class="tree-detail">structured diagnosis, retry loops, debug context</span>
+              </li>
+              <li>
+                <span class="tree-label">Knowledge Graph / Concept Explorer</span>
+                <a href="latent-space/" class="tree-status latent-space">Latent Space</a>
+                <span class="tree-detail">interactive concept graph, timeline, quiz game — navigate and test AI/ML knowledge</span>
               </li>
             </ul>
           </li>
@@ -203,12 +238,13 @@
             <span class="tree-label">Domains</span>
             <ul>
               <li><span class="tree-label">Audio / signal processing</span> <a href="https://github.com/benwaar/music/tree/main/signal-hunt" class="tree-status signal-hunt" target="_blank" rel="noopener">signal-hunt</a></li>
-              <li><span class="tree-label">Computer vision</span> <span class="tree-status gap"></span></li>
+              <li><span class="tree-label">Computer vision</span> <span class="tree-status prior">prior ANPR work</span> <span class="tree-detail">ANPR — number plate recognition (professional)</span></li>
               <li><span class="tree-label">Generative audio</span> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a></li>
               <li><span class="tree-label">Multimodal (text to audio)</span> <a href="https://github.com/benwaar/music" class="tree-status chant" target="_blank" rel="noopener">chant</a></li>
               <li><span class="tree-label">Cross-modal (audio to visual)</span> <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a> <span class="tree-detail">chromesthesia, shared latent spaces, audio↔visual</span></li>
               <li><span class="tree-label">NLP / LLM</span> <a href="https://github.com/benwaar/tpp" class="tree-status tpp" target="_blank" rel="noopener">TPP</a></li>
-              <li><span class="tree-label">Synthetic data</span> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a></li>
+              <li><span class="tree-label">Synthetic data</span> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a> <a href="https://github.com/benwaar/music/tree/main/bloom" class="tree-status bloom" target="_blank" rel="noopener">bloom</a> <span class="tree-detail">diffusion generation, GAN tabular synthesis (CTGAN, CTAB-GAN, T-VAE-GAN)</span></li>
+              <li><span class="tree-label">AI knowledge mapping</span> <a href="latent-space/" class="tree-status latent-space">Latent Space</a> <span class="tree-detail">concept graph, timeline, quiz — track and test AI/ML understanding</span></li>
               <li><span class="tree-label">ASR / speech</span> <span class="tree-status gap"></span></li>
             </ul>
           </li>
@@ -217,7 +253,7 @@
             <ul>
               <li><span class="tree-label">Inference pipeline</span> <a href="https://github.com/benwaar/music/tree/main/signal-hunt" class="tree-status signal-hunt" target="_blank" rel="noopener">signal-hunt</a></li>
               <li><span class="tree-label">Edge deployment</span> <a href="https://github.com/benwaar/games" class="tree-status kaos9" target="_blank" rel="noopener">lipu</a> <span class="tree-detail">ONNX export, WASM (6.5 µs), INT8 quantisation (Z80), Flutter</span></li>
-              <li><span class="tree-label">Model serving</span> <span class="tree-status gap"></span></li>
+              <li><span class="tree-label">Model serving</span> <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a> <span class="tree-detail">MCP server exposing ML pipeline as callable tools</span></li>
               <li><span class="tree-label">Monitoring / A/B testing</span> <span class="tree-status gap"></span></li>
             </ul>
           </li>
@@ -289,19 +325,25 @@
           <div class="card-header">
             <img src="logos/bloom.svg" alt="Bloom logo" class="card-logo card-logo--planned" />
             <div>
-              <h3>Bloom <span class="planned-badge">planned</span></h3>
+              <h3>Bloom <span class="planned-badge">in progress</span></h3>
               <div class="tags">
                 Python &middot; PyTorch &middot; GAN &middot; CycleGAN &middot;
-                domain translation
+                domain translation &middot; CTGAN &middot; tabular synthesis
+                &middot; LLM agents &middot; Claude Code skills
               </div>
             </div>
           </div>
           <p>
-            Chiptune to full production via GAN domain translation. Treat
-            spectrograms as images and learn to map from the 1-bit beeper domain
-            to modern multi-track arrangements.
+            Two stages: cross-chip-type audio translation via spectrogram GANs
+            (SID ↔ MOD, using drift's 54k segments), then tabular
+            GAN techniques (CTGAN, CTAB-GAN, T-VAE-GAN) for synthetic data
+            generation. Also a testbed for LLM-driven development — custom
+            Claude Code skills orchestrate the build sessions, and the
+            <a href="https://github.com/benwaar/music/tree/main/bloom/explainers/own-agents.md" class="link-secondary" target="_blank" rel="noopener">own-agents explainer</a>
+            documents where prompt-based agent workflows break down and when
+            to build your own.
           </p>
-          <div class="stat">planned &middot; architecture research complete</div>
+          <div class="stat">92 tests &middot; 4 GAN architectures &middot; 6 ML explainers &middot; agent workflow study</div>
           <div class="link-row">
             <a
               href="https://github.com/benwaar/music/tree/main/bloom"
@@ -309,6 +351,13 @@
               target="_blank"
               rel="noopener"
               >Source</a
+            >
+            <a
+              href="https://github.com/benwaar/music/tree/main/bloom/explainers"
+              class="link-secondary"
+              target="_blank"
+              rel="noopener"
+              >Explainers</a
             >
           </div>
         </div>
@@ -411,19 +460,22 @@
           <div class="card-header">
             <img src="logos/prism.svg" alt="Prism logo" class="card-logo card-logo--planned" />
             <div>
-              <h3>Prism <span class="planned-badge">planned</span></h3>
+              <h3>Prism <span class="planned-badge">in progress</span></h3>
               <div class="tags">
                 Python &middot; PyTorch &middot; VAE &middot; cross-modal &middot;
-                chromesthesia
+                chromesthesia &middot; PydanticAI &middot; Strands Agents &middot; MCP
               </div>
             </div>
           </div>
           <p>
             Cross-modal learning — training a VAE to compress melodies into a
             meaningful latent space, then mapping that space to visual parameters
-            (colour, energy, motion). Inspired by chromesthesia.
+            (colour, energy, motion). Plus an agentic AI layer: agent-driven ML
+            pipeline using PydanticAI and Strands, exposed as an MCP server, with
+            persistent memory and multi-agent orchestration. Stepping stone to
+            Tessera.
           </p>
-          <div class="stat">planned &middot; schema + inspiration docs ready</div>
+          <div class="stat">in progress &middot; Phase 1: data pipeline + pydantic schemas</div>
           <div class="link-row">
             <a
               href="https://github.com/benwaar/music/tree/main/prism"

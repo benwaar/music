@@ -1,56 +1,90 @@
 # Prism
 
-Cross-modal ML — learning shared representations between audio and visual, inspired by chromesthesia.
+LLMs already translate between images, text, and audio through internal latent representations. Prism is about understanding how — by building a small, inspectable one from scratch.
 
-## What
+We train a Variational Autoencoder (VAE) on real melody data to learn a latent space we can plot, walk through, sample from, and measure. The intuition comes from [chromesthesia](https://en.wikipedia.org/wiki/Chromesthesia) — the synaesthetic perception where sound triggers colour — and later we'll explore that cross-modal mapping with our own model.
 
-Prism trains a Variational Autoencoder (VAE) on labelled melody data to learn a meaningful latent space of musical sequences. A cross-modal head then maps that latent space to visual parameters (colour, energy, motion), creating a bridge between audio structure and visual perception.
+See [explainers/prism-vision.md](explainers/prism-vision.md) for the full concept.
 
-The name comes from a prism splitting light — here we split audio through a visual lens.
+## What we're learning
 
-## Why
+| Concept | What | Why it matters |
+|---------|------|----------------|
+| **VAE / latent space** | Compressed representations, KL divergence, reconstruction | How models organise knowledge internally — the same mechanism inside multimodal LLMs |
+| **Embedding structure** | Clustering, interpolation, generation from latent space | Why similar inputs land near each other, and what that enables |
+| **Cross-modal mapping** | Shared representations between audio and visual domains | How an LLM can take an image and produce music — the bridge is the latent space |
+| **Representation learning** | Learned features vs hand-crafted ones | When to trust the model vs engineer the features |
 
-Part of an ML/AI study programme ([study index](../music/docs/index.html)). Prism covers study areas not yet explored:
+### Agentic AI track (upcoming)
 
-- **Autoencoder / VAE** — learning compressed representations, reconstruction loss, KL divergence
-- **Embedding spaces** — latent space structure, interpolation, clustering
-- **Cross-modal learning** — mapping between audio and visual domains in a shared space
-- **Representation learning** — what makes a good learned feature vs a hand-crafted one
+Once the ML PoC proves out, an agentic layer wraps the pipeline:
 
-## Inspiration
+| Layer | Tool | Role |
+|-------|------|------|
+| Agent framework | PydanticAI | Typed agents with structured I/O |
+| Agent loop | Strands | Model-driven decisions, not hardcoded scripts |
+| Tool server | FastMCP | Expose the ML pipeline as MCP tools |
+| Memory | LightRAG | Knowledge-graph RAG over experiment history |
 
-Inspired by Brian Eno's **generative processes** and grounded in **chromesthesia** — the synesthetic perception where auditory stimuli spontaneously evoke visual colours and shapes.
-
-Traditional creative software treats audio and visuals as distinct domains linked only after production. Prism instead explores them as **simultaneous render targets of a single underlying state** — the same idea, approached through ML. Because high-dimensional latent vector spaces naturally map acoustic concepts (timbre, harmonics, attack) to mathematical neighbours in visual and qualitative domains, a learned embedding can act as a cross-modal bridge: melody in, visual parameters out, or the reverse.
-
-See [docs/inspiration/](docs/inspiration/) for the full chromesthesia vision, perceptual dialect profiles, and mood parameter schemas.
+See [explainers/phase2-pydantic-ai.md](explainers/phase2-pydantic-ai.md) for the agent framework.
 
 ## Data
 
-Melody schema and 2 examples in [data/melodies/](data/melodies/). Full training data will be generated at scale when ML work begins. See [SCHEMA.md](data/melodies/SCHEMA.md) for the format.
+956 real melodies from the Lakh MIDI Dataset, each with music-theory-grounded labels across mood, energy, movement, character, imagery, and rhythm. Augmented to ~3,800 via transposition and tempo scaling.
 
-Each melody has a note sequence (pitch + duration) and semantic labels across 7 dimensions: mood, style, energy, movement, character, imagery, rhythm.
+## Current state
+
+**Phase 4 complete** — VAE trained on real data, latent space validated:
+- t-SNE shows 5–7 distinct clusters by mood and energy
+- Interpolation between contrasting melodies transitions smoothly
+- Generated samples score above the corpus average on music theory validation
+- Next: cross-modal head (melody → visual parameters)
+
+See [PLAN.md](PLAN.md) for the roadmap and [LOG.md](LOG.md) for session history.
 
 ## Stack
 
-- Python, PyTorch
-- Melody data: JSON → tensor encoding
-- Visualisation: matplotlib / plotly for latent space exploration
+- Python 3.11+, PyTorch
+- Pydantic 2.x — data schemas and validation
+- matplotlib — latent space visualisation
+- melody-features — music theory analysis (Whyatt & Harrison 2026)
 
-## Applications in Finance
+## Explainers
 
-The same techniques apply directly to banking and fund management:
+Each session produces concept explainers — one per ML/agentic concept, with real code from the project:
 
-- **Fraud detection** — VAE learns "normal" transaction patterns, flags anomalies as high reconstruction error
-- **Customer segmentation** — latent space clustering of behaviour across products and channels
-- **Synthetic data** — sample the VAE to generate realistic but privacy-safe transaction data (GDPR/compliance)
-- **Cross-modal mapping** — shared embeddings between text (reports, filings) and numerical data (positions, risk metrics)
+| Explainer | Concept |
+|-----------|---------|
+| [prism-vision](explainers/prism-vision.md) | The big picture — latent spaces, LLMs, chromesthesia |
+| [phase4-generative-eval](explainers/phase4-generative-eval.md) | Evaluating generative models (reconstruction, generation, interpolation) |
+| [phase4-training-loop](explainers/phase4-training-loop.md) | Batch training, train/val split, two-loss dynamics |
+| [phase4-checkpointing](explainers/phase4-checkpointing.md) | Model checkpointing — state_dict save/load |
+| [phase4-tsne-in-practice](explainers/phase4-tsne-in-practice.md) | Practical t-SNE — label mismatches, small corpus, proxies |
+| [phase2-vae](explainers/phase2-vae.md) | Variational Autoencoder architecture |
+| [phase2-latent-space](explainers/phase2-latent-space.md) | Latent space, t-SNE, interpolation |
+| [phase2-gru](explainers/phase2-gru.md) | GRU encoder for sequential data |
+| [phase2-data-augmentation](explainers/phase2-data-augmentation.md) | Data augmentation for music |
+| [phase1-tensor-encoding](explainers/phase1-tensor-encoding.md) | Converting music to tensors |
+| [phase1-schemas](explainers/phase1-schemas.md) | Schema-driven data pipelines |
+| [phase1-dataset](explainers/phase1-dataset.md) | PyTorch Dataset interface |
 
-## Sibling Projects
+## Sibling projects
 
-| Project | ML Domain |
-|---------|-----------|
-| signal-hunt | CNN, RNN, transfer learning, audio classification |
-| drift | Diffusion models, U-Net, noise schedules |
-| chant | LoRA fine-tuning, text-conditioned generation |
-| beepers | 1-bit synthesis (Z80 → Rust VST3) |
+| Project | ML domain | New skills |
+|---------|-----------|------------|
+| akesi | Classical ML (trees, regression, clustering) | Pydantic structured output, RAG, multi-provider LLM |
+| signal-hunt | CNN, RNN, transfer learning, audio classification | — |
+| drift | Diffusion models, U-Net, noise schedules | — |
+| chant | LoRA fine-tuning, text-conditioned generation | — |
+| beepers | 1-bit synthesis (Z80 → Rust VST3) | MCP server (Rust), knowledge corpus |
+
+## Applications in finance
+
+The same techniques apply to banking and fund management:
+
+- **Fraud detection** — VAE learns "normal" transactions, flags anomalies via reconstruction error
+- **Customer segmentation** — latent space clustering across products and channels
+- **Synthetic data** — sample the VAE for realistic but privacy-safe transactions
+- **Cross-modal mapping** — shared embeddings between text (reports) and numerical data (positions, risk)
+- **Pipeline orchestration** — agent-driven ETL and model training
+- **MCP tool servers** — standardised way to expose ML capabilities to any consumer

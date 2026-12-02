@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bloom"
+version = "0.1.0"
+description = "GAN study — chip-to-chip audio translation and tabular synthesis"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.0",
+    "torchaudio>=2.0",
+    "librosa>=0.10",
+    "pydantic>=2.0",
+    "matplotlib>=3.7",
+    "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "mypy>=1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true

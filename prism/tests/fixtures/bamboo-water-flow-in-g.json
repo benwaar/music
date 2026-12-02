@@ -1,0 +1,127 @@
+{
+  "title": "Bamboo Water Flow in G",
+  "tempo": 90,
+  "analysis": {
+    "mood": "serene",
+    "style": "pentatonic major, east asian",
+    "energy": "placid",
+    "movement": "flowing",
+    "character": "delicate",
+    "imagery": "bamboo, water",
+    "rhythm": "legato"
+  },
+  "notes": [
+    {
+      "note": "E6",
+      "beats": 1.5
+    },
+    {
+      "note": "E6",
+      "beats": 2.0
+    },
+    {
+      "note": "D6",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 2.0
+    },
+    {
+      "note": "A5",
+      "beats": 1.0
+    },
+    {
+      "note": "G5",
+      "beats": 1.0
+    },
+    {
+      "note": "G5",
+      "beats": 1.0
+    },
+    {
+      "note": "G5",
+      "beats": 1.0
+    },
+    {
+      "note": "D5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "E6",
+      "beats": 1.0
+    },
+    {
+      "note": "E6",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.5
+    },
+    {
+      "note": "Rest",
+      "beats": 0.25
+    },
+    {
+      "note": "D6",
+      "beats": 1.0
+    },
+    {
+      "note": "E6",
+      "beats": 1.0
+    },
+    {
+      "note": "D6",
+      "beats": 1.5
+    },
+    {
+      "note": "G5",
+      "beats": 1.0
+    },
+    {
+      "note": "A5",
+      "beats": 1.0
+    },
+    {
+      "note": "E6",
+      "beats": 2.0
+    },
+    {
+      "note": "E6",
+      "beats": 2.0
+    },
+    {
+      "note": "E6",
+      "beats": 1.0
+    },
+    {
+      "note": "G5",
+      "beats": 2.0
+    },
+    {
+      "note": "A5",
+      "beats": 1.0
+    },
+    {
+      "note": "G5",
+      "beats": 1.0
+    },
+    {
+      "note": "G5",
+      "beats": 1.0
+    },
+    {
+      "note": "B4",
+      "beats": 2.0
+    },
+    {
+      "note": "A5",
+      "beats": 1.5
+    }
+  ]
+}

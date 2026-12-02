@@ -1,0 +1,143 @@
+{
+  "title": "Bright Folk Dance in C",
+  "tempo": 120,
+  "analysis": {
+    "mood": "cheerful, bright",
+    "style": "major key, folk",
+    "energy": "moderate",
+    "movement": "ascending",
+    "character": "playful",
+    "imagery": "forest, sunlight",
+    "rhythm": "bouncy"
+  },
+  "notes": [
+    {
+      "note": "G5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "G5",
+      "beats": 0.5
+    },
+    {
+      "note": "Rest",
+      "beats": 0.5
+    },
+    {
+      "note": "A5",
+      "beats": 0.5
+    },
+    {
+      "note": "Rest",
+      "beats": 0.25
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 0.5
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    },
+    {
+      "note": "B5",
+      "beats": 1.0
+    }
+  ]
+}

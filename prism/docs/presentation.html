@@ -307,42 +307,18 @@ code {
   background: #f3e8fe;
   font-size: 0.85em;
 }
-;" data-marpit-pagination-total="7">
-<h2 id="what-this-will-be">What this will be</h2>
-<p>A study of representation learning — training a Variational Autoencoder (VAE) to compress melodies into a meaningful latent space, then mapping that space to visual parameters.</p>
-<p>The name comes from a prism splitting light — here we split audio through a visual lens.</p>
-<table>
-<thead>
-<tr>
-<th>Component</th>
-<th>Detail</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Architecture</strong></td>
-<td>VAE encoder/decoder on melody sequences</td>
-</tr>
-<tr>
-<td><strong>Latent space</strong></td>
-<td>Learned compression — similar melodies cluster together</td>
-</tr>
-<tr>
-<td><strong>Cross-modal head</strong></td>
-<td>Maps latent vectors to colour, energy, motion</td>
-</tr>
-<tr>
-<td><strong>Data</strong></td>
-<td>Labelled melody JSONs with 7 semantic dimensions</td>
-</tr>
-<tr>
-<td><strong>Inspiration</strong></td>
-<td>Chromesthesia — hearing colour, seeing sound</td>
-</tr>
-</tbody>
-</table>
+;" data-marpit-pagination-total="13">
+<h2 id="the-vision">The vision</h2>
+<p>Multimodal AI translates between images, text, and audio through <strong>latent spaces</strong> — shared internal representations where meaning is encoded as geometry. That's how an LLM takes a sunset image and writes music for it. Powerful, but opaque.</p>
+<p>Prism makes it visible. We built a small neural network that compresses melodies into a 32-dimensional space we can inspect, walk through, and sample from. Then we mapped it to colour.</p>
+<p><strong>What we proved:</strong></p>
+<ul>
+<li>Similar melodies cluster together by feel, not by notes</li>
+<li>A cross-modal head maps melody encodings to visual parameters</li>
+<li>The same dimensions art historians found in Rothko's work emerged independently from the data</li>
+</ul>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="3" data-paginate="true" data-theme="default" data-style="section {
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section data-paginate="true" data-theme="default" data-style="section {
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 section.title-slide {
@@ -426,18 +402,144 @@ code {
   background: #f3e8fe;
   font-size: 0.85em;
 }
-;" data-marpit-pagination-total="7">
-<h2 id="why-a-vae">Why a VAE?</h2>
-<p>A Variational Autoencoder learns to compress data into a smooth, continuous space. Unlike a plain autoencoder, the VAE's latent space is <em>structured</em> — you can walk between points and get meaningful interpolations.</p>
+;--marpit-advanced-background-split:55%;" data-marpit-pagination-total="13" data-marpit-advanced-background="background" data-marpit-advanced-background-split="right"><div data-marpit-advanced-background-container="true" data-marpit-advanced-background-direction="horizontal"><figure style="background-image:url(&quot;../_data/plots/demo_rothko.png&quot;);background-size:contain;"></figure></div></section></foreignObject><foreignObject width="45%" height="720"><section id="3" data-paginate="true" data-theme="default" data-style="section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+" lang="C" data-marpit-pagination="3" style="--paginate:true;--theme:default;--style:section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+;--marpit-advanced-background-split:55%;" data-marpit-pagination-total="13" data-marpit-advanced-background="content" data-marpit-advanced-background-split="right">
+<h2 id="the-vision--what-it-looks-like">The vision — what it looks like</h2>
+
+<p>Each melody produces a unique Rothko-style colour field painting.</p>
+<p><strong>Where it goes:</strong></p>
 <ul>
-<li><strong>Encode</strong> — a melody goes in, a compact latent vector comes out</li>
-<li><strong>Decode</strong> — a latent vector goes in, a melody comes out</li>
-<li><strong>Interpolate</strong> — blend two melodies smoothly by moving between their vectors</li>
-<li><strong>Sample</strong> — pick a random point in latent space, decode a new melody</li>
+<li>Personalised chromesthesia — calibrate to how <em>you</em> experience sound ↔ colour</li>
+<li>Reverse direction — feed in a painting, get a melody back</li>
+<li>The pattern transfers to any cross-modal domain</li>
 </ul>
-<p>This is the foundation for cross-modal mapping: if the latent space captures musical meaning (mood, energy, rhythm), a second network can learn to translate that meaning into visual parameters.</p>
 </section>
-</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-theme="default" data-style="section {
+</foreignObject><foreignObject width="1280" height="720" data-marpit-advanced-background="pseudo"><section data-paginate="true" data-theme="default" data-style="section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+" lang="C" data-marpit-pagination="3" style="" data-marpit-pagination-total="13" data-marpit-advanced-background="pseudo" data-marpit-advanced-background-split="right"></section></foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="4" data-paginate="true" data-theme="default" data-style="section {
   font-family: 'Segoe UI', system-ui, sans-serif;
 }
 section.title-slide {
@@ -521,19 +623,39 @@ code {
   background: #f3e8fe;
   font-size: 0.85em;
 }
-;" data-marpit-pagination-total="7">
-<h2 id="the-cross-modal-bridge">The cross-modal bridge</h2>
-<p>The same melody triggers both sound and colour in chromesthesia. Prism builds that bridge computationally.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Melody → VAE encoder → latent vector → cross-modal head → visual params
-  notes, rhythm           z ∈ ℝ^d         colour, energy,
-  tempo, mood                              motion, texture
-</code></pre>
-<ul>
-<li><strong>Shared representation</strong> — one vector captures the essence of a melody</li>
-<li><strong>Multiple outputs</strong> — the same vector drives audio reconstruction AND visual generation</li>
-<li><strong>Grounded in perception</strong> — labels come from human descriptions (mood, imagery, character)</li>
-</ul>
-<p>The key insight: if two melodies feel similar to a listener, their latent vectors should be close — and their visual mappings should look similar too.</p>
+;" data-marpit-pagination-total="13">
+<p>A study of representation learning — training a Variational Autoencoder (VAE) to compress melodies into a meaningful latent space, then mapping that space to visual parameters.</p>
+<p>The name comes from a prism splitting light — here we split audio through a visual lens.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Architecture</strong></td>
+<td>VAE encoder/decoder on melody sequences</td>
+</tr>
+<tr>
+<td><strong>Latent space</strong></td>
+<td>Learned compression — similar melodies cluster together</td>
+</tr>
+<tr>
+<td><strong>Cross-modal head</strong></td>
+<td>Maps latent vectors to colour, energy, motion</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>Labelled melody JSONs with 7 semantic dimensions</td>
+</tr>
+<tr>
+<td><strong>Inspiration</strong></td>
+<td>Chromesthesia — hearing colour, seeing sound</td>
+</tr>
+</tbody>
+</table>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="5" data-paginate="true" data-theme="default" data-style="section {
   font-family: 'Segoe UI', system-ui, sans-serif;
@@ -619,23 +741,16 @@ code {
   background: #f3e8fe;
   font-size: 0.85em;
 }
-;" data-marpit-pagination-total="7">
-<h2 id="how-it-connects">How it connects</h2>
-<p>Four related projects exploring sound from different angles.</p>
-<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Beepers              Signal Hunt           Chant                 Drift
-───────              ───────────           ─────                 ─────
-Build the signals    Classify them         Describe → generate   Generate from noise
-
-                              Prism
-                              ─────
-                     See them — melody ↔ visual
-</code></pre>
+;" data-marpit-pagination-total="13">
+<h2 id="why-a-vae">Why a VAE?</h2>
+<p>A Variational Autoencoder learns to compress data into a smooth, continuous space. Unlike a plain autoencoder, the VAE's latent space is <em>structured</em> — you can walk between points and get meaningful interpolations.</p>
 <ul>
-<li><strong>Signal Hunt</strong> provides the classification backbone — verifying what Prism generates</li>
-<li><strong>Drift</strong> shares the spectrogram foundation — 2D representations of audio</li>
-<li><strong>Chant</strong> provides text-conditioned sequences — Prism adds visual conditioning</li>
-<li><strong>Beepers</strong> generates the source audio that Prism learns to see</li>
+<li><strong>Encode</strong> — a melody goes in, a compact latent vector comes out</li>
+<li><strong>Decode</strong> — a latent vector goes in, a melody comes out</li>
+<li><strong>Interpolate</strong> — blend two melodies smoothly by moving between their vectors</li>
+<li><strong>Sample</strong> — pick a random point in latent space, decode a new melody</li>
 </ul>
+<p>This is the foundation for cross-modal mapping: if the latent space captures musical meaning (mood, energy, rhythm), a second network can learn to translate that meaning into visual parameters.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="6" data-paginate="true" data-theme="default" data-style="section {
   font-family: 'Segoe UI', system-ui, sans-serif;
@@ -721,40 +836,19 @@ code {
   background: #f3e8fe;
   font-size: 0.85em;
 }
-;" data-marpit-pagination-total="7">
-<h2 id="the-audio-to-finance-bridge">The audio-to-finance bridge</h2>
-<p>Latent spaces and cross-modal mapping transfer directly to financial domains.</p>
-<table>
-<thead>
-<tr>
-<th>Prism concept</th>
-<th>Financial application</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>VAE on sequences</td>
-<td>Learn &quot;normal&quot; transaction patterns, flag anomalies as high reconstruction error</td>
-</tr>
-<tr>
-<td>Latent space clustering</td>
-<td>Customer segmentation across products, channels, behaviours</td>
-</tr>
-<tr>
-<td>Cross-modal mapping</td>
-<td>Shared embeddings between text (reports, filings) and numbers (positions, risk)</td>
-</tr>
-<tr>
-<td>Smooth interpolation</td>
-<td>Generate synthetic but realistic data for GDPR-safe testing</td>
-</tr>
-<tr>
-<td>Representation learning</td>
-<td>Discover hidden structure in complex multi-dimensional data</td>
-</tr>
-</tbody>
-</table>
-<p>Learn it on melodies where you can hear and see the results. Apply it to data where the stakes are higher.</p>
+;" data-marpit-pagination-total="13">
+<h2 id="the-cross-modal-bridge">The cross-modal bridge</h2>
+<p>The same melody triggers both sound and colour in chromesthesia. Prism builds that bridge computationally.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Melody → VAE encoder → latent vector → cross-modal head → visual params
+  notes, rhythm           z ∈ ℝ^d         colour, energy,
+  tempo, mood                              motion, texture
+</code></pre>
+<ul>
+<li><strong>Shared representation</strong> — one vector captures the essence of a melody</li>
+<li><strong>Multiple outputs</strong> — the same vector drives audio reconstruction AND visual generation</li>
+<li><strong>Grounded in perception</strong> — labels come from human descriptions (mood, imagery, character)</li>
+</ul>
+<p>The key insight: if two melodies feel similar to a listener, their latent vectors should be close — and their visual mappings should look similar too.</p>
 </section>
 </foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="7" data-paginate="true" data-theme="default" data-style="section {
   font-family: 'Segoe UI', system-ui, sans-serif;
@@ -840,9 +934,661 @@ code {
   background: #f3e8fe;
   font-size: 0.85em;
 }
-;" data-marpit-pagination-total="7">
+;" data-marpit-pagination-total="13">
+<h2 id="how-it-connects">How it connects</h2>
+<p>Four related projects exploring sound from different angles.</p>
+<pre is="marp-pre" data-auto-scaling="downscale-only"><code>Beepers              Signal Hunt           Chant                 Drift
+───────              ───────────           ─────                 ─────
+Build the signals    Classify them         Describe → generate   Generate from noise
+
+                              Prism
+                              ─────
+                     See them — melody ↔ visual
+</code></pre>
+<ul>
+<li><strong>Signal Hunt</strong> provides the classification backbone — verifying what Prism generates</li>
+<li><strong>Drift</strong> shares the spectrogram foundation — 2D representations of audio</li>
+<li><strong>Chant</strong> provides text-conditioned sequences — Prism adds visual conditioning</li>
+<li><strong>Beepers</strong> generates the source audio that Prism learns to see</li>
+</ul>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="8" data-paginate="true" data-theme="default" data-style="section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+" lang="C" data-marpit-pagination="8" style="--paginate:true;--theme:default;--style:section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+;" data-marpit-pagination-total="13">
+<h2 id="the-audio-to-finance-bridge">The audio-to-finance bridge</h2>
+<p>Latent spaces and cross-modal mapping transfer directly to financial domains.</p>
+<table>
+<thead>
+<tr>
+<th>Prism concept</th>
+<th>Financial application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VAE on sequences</td>
+<td>Learn &quot;normal&quot; transaction patterns, flag anomalies as high reconstruction error</td>
+</tr>
+<tr>
+<td>Latent space clustering</td>
+<td>Customer segmentation across products, channels, behaviours</td>
+</tr>
+<tr>
+<td>Cross-modal mapping</td>
+<td>Shared embeddings between text (reports, filings) and numbers (positions, risk)</td>
+</tr>
+<tr>
+<td>Smooth interpolation</td>
+<td>Generate synthetic but realistic data for GDPR-safe testing</td>
+</tr>
+<tr>
+<td>Representation learning</td>
+<td>Discover hidden structure in complex multi-dimensional data</td>
+</tr>
+</tbody>
+</table>
+<p>Learn it on melodies where you can hear and see the results. Apply it to data where the stakes are higher.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="9" data-paginate="true" data-theme="default" data-style="section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+" lang="C" data-marpit-pagination="9" style="--paginate:true;--theme:default;--style:section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+;" data-marpit-pagination-total="13">
+<h2 id="what-we-built--phase-1">What we built — Phase 1</h2>
+<p>A typed data pipeline that turns raw melody files into training-ready tensors.</p>
+<ul>
+<li><strong>Pydantic schemas</strong> for melodies, notes, and 7 perceptual analysis dimensions (mood, energy, rhythm, imagery...)</li>
+<li><strong>Label-driven encoding</strong> — each melody has semantic tags describing how it sounds and feels</li>
+<li><strong>PyTorch Dataset</strong> pads, encodes, and splits the corpus reproducibly</li>
+<li><strong>Validation pipeline</strong> — if a melody is malformed, it fails fast with a clear error</li>
+</ul>
+<p>The goal: a foundation where every piece of data has a known shape and known labels before it reaches the model.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="10" data-paginate="true" data-theme="default" data-style="section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+" lang="C" data-marpit-pagination="10" style="--paginate:true;--theme:default;--style:section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+;" data-marpit-pagination-total="13">
+<h2 id="what-we-built--phase-2">What we built — Phase 2</h2>
+<p>A VAE that compresses melodies into a meaningful latent space, plus tooling to explore and extend it.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>VAE</strong></td>
+<td>GRU encoder compresses a melody into a latent vector; decoder reconstructs it. Loss balances fidelity (MSE) with smoothness (KL divergence)</td>
+</tr>
+<tr>
+<td><strong>Training</strong></td>
+<td>Full loop with epoch tracking — loss decreases, best model selected automatically</td>
+</tr>
+<tr>
+<td><strong>Augmentation</strong></td>
+<td>Transpose melodies up/down, stretch/compress tempo — 3x corpus expansion</td>
+</tr>
+<tr>
+<td><strong>Visualisation</strong></td>
+<td>t-SNE scatter plots of latent space, interpolation between any two melodies</td>
+</tr>
+<tr>
+<td><strong>Agent</strong></td>
+<td>PydanticAI experiment agent — describe a training run in English, it configures and executes it. Works with local models (Ollama) or cloud (Claude, GLM)</td>
+</tr>
+</tbody>
+</table>
+<p>75 tests, strict type checking, all green.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="11" data-paginate="true" data-theme="default" data-style="section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+" lang="C" data-marpit-pagination="11" style="--paginate:true;--theme:default;--style:section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+;" data-marpit-pagination-total="13">
+<h2 id="what-we-built--phase-3">What we built — Phase 3</h2>
+<p>Validated data quality and switched from synthetic to real music.</p>
+<ul>
+<li><strong>Melody quality scoring</strong> using established musicology features (Whyatt &amp; Harrison 2026, based on FANTASTIC, jSymbolic, and other peer-reviewed toolboxes) — tonal clarity, stepwise motion, rhythm variability, pitch range</li>
+<li><strong>1,000 real MIDI files</strong> imported from the Lakh Clean MIDI Dataset (real songs, real artists)</li>
+<li><strong>Comparison</strong> — synthetic melodies scored higher but were <em>too clean</em> — algorithmically generated to tick boxes, not to capture genuine musical structure</li>
+<li><strong>Decision: train on real data</strong> — reproducible pipeline downloads and imports from scratch</li>
+</ul>
+<p>The quality scoring exposed a bias in the training data before it could poison the latent space.</p>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="12" data-paginate="true" data-theme="default" data-style="section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+" lang="C" data-marpit-pagination="12" style="--paginate:true;--theme:default;--style:section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+;" data-marpit-pagination-total="13">
+<h2 id="whats-next">What's next</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Focus</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>6</strong></td>
+<td>PydanticAI agent enhancements</td>
+<td>Experiment logging, hyperparam agent, multi-provider</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>Strands agent + pipeline automation</td>
+<td>Model-driven agent loop, observability</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>FastMCP server + RAG memory</td>
+<td>Expose pipeline as MCP tools, vector search over experiments</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>Personalised chromesthesia</td>
+<td>Calibration UI, adapted palettes, reverse direction (image → melody)</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>Cross-modal refinements</td>
+<td>Research-backed improvements from Sarno (2006), Hubbard (1996)</td>
+</tr>
+</tbody>
+</table>
+</section>
+</foreignObject></svg><svg data-marpit-svg="" viewBox="0 0 1280 720"><foreignObject width="1280" height="720"><section id="13" data-paginate="true" data-theme="default" data-style="section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+" lang="C" data-marpit-pagination="13" style="--paginate:true;--theme:default;--style:section {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+section.title-slide {
+  background: #1a1a2e;
+  color: #fff;
+}
+section.title-slide h1 {
+  font-size: 2.6em;
+  margin-bottom: 0.1em;
+  color: #fff !important;
+}
+section.title-slide p {
+  color: rgba(255,255,255,0.7);
+}
+section.title-slide strong {
+  color: #a855f7;
+}
+section.title-slide a {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.6em;
+  text-decoration: none;
+}
+section:not(.title-slide) h2 {
+  color: #1a1a2e;
+  border-bottom: 2px solid #a855f7;
+  padding-bottom: 0.2em;
+}
+em {
+  color: #555;
+}
+table {
+  font-size: 0.85em;
+}
+table th {
+  background: #1a1a2e;
+  color: #fff;
+}
+code {
+  background: #f3e8fe;
+  font-size: 0.85em;
+}
+;" data-marpit-pagination-total="13">
 <h2 id="status">Status</h2>
-<p>This project is in the planning and data preparation phase.</p>
 <table>
 <thead>
 <tr>
@@ -861,23 +1607,71 @@ code {
 </tr>
 <tr>
 <td>✓</td>
-<td>Sample melodies with full labels</td>
+<td>Pydantic data pipeline — loader, encoder, labels, PyTorch Dataset</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>GRU-based VAE — encoder, decoder, reparameterisation, ELBO loss</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>Training loop with epoch tracking and best-model selection</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>Data augmentation — transposition, tempo scaling, corpus expansion</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>Music theory validator — key coherence, intervals, rhythm, range</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>956 real MIDI files imported from Lakh Clean MIDI Dataset</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>VAE retrained on real data — 5–7 latent clusters by mood/energy</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>Generation quality above corpus average (0.698 vs 0.656)</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>Interpolation smooth — min cosine similarity 0.927</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>Cross-modal head — melody latent → 5 visual parameters</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>Brightness correlation r=0.71 (strongest signal)</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>Rothko-style visualisation — melody → colour field painting</td>
+</tr>
+<tr>
+<td>✓</td>
+<td>PydanticAI experiment agent — multi-provider (Ollama/Claude/GLM)</td>
 </tr>
 <tr>
 <td></td>
-<td>VAE architecture and training</td>
+<td>PydanticAI agent enhancements — experiment logging, hyperparam agent</td>
 </tr>
 <tr>
 <td></td>
-<td>Latent space exploration and visualisation</td>
+<td>Strands agent — model-driven pipeline execution</td>
 </tr>
 <tr>
 <td></td>
-<td>Cross-modal head (latent → visual)</td>
+<td>FastMCP server — expose pipeline as MCP tools</td>
 </tr>
 <tr>
 <td></td>
-<td>Interactive demo — play a melody, see its colour</td>
+<td>Personalised chromesthesia — calibration, reverse direction</td>
 </tr>
 </tbody>
 </table>

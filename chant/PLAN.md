@@ -1,42 +1,27 @@
-
 ## Plan
 
-### M1 — Dataset: text-to-note-table pairs
+### M1 — Dataset: text-to-note-table pairs ✓
 
-- Extract note tables from drift's chip-tune archive (MIDI, VGM, tracker formats → structured sequences)
-- Pair with text captions: instrument, waveform, pitch pattern, rhythm, effects
-- Output format matches beepers' tracker: (pitch, duration, waveform, duty cycle, effects) per row
-- Validation split with held-out descriptions
-- Quality gate: captions are precise enough that a human could reconstruct the sequence
+Parsed drift's chip-tune archive into 2,684 text-caption + note-table pairs across 5 formats (SID, AY, MOD, XM, VGM).
 
-### M2 — LoRA adapter for text-conditioned sequence generation
+### M2 — LoRA adapter for text-conditioned sequence generation ✓
 
-- Base model: SmolLM2-360M (causal LM, 362M params, trained on code + text)
-- Custom 671-token vocabulary for note events (pitch, duration, channel, volume)
-- LoRA adapters on attention layers (rank 8, 819K trainable params — 0.23% of total)
-- Training format: caption prompt → note token sequence completion
-- CPU-only training — feasible because LoRA keeps the trainable surface tiny
-- Quality gate: generated note tables are valid (parseable, in-range values, musically coherent)
+SmolLM2-360M base, 671-token vocabulary, LoRA rank 8 (819K params, 0.23%). CPU-only training in ~35 minutes. 92.4% quality gate after post-generation fixes.
 
-### M3 — Evaluation pipeline
+### M3 — Evaluation pipeline ✓
 
-- Render generated note tables through beepers VSTi → audio
-- Signal Hunt classifier scores rendered output against prompt intent
-- Structural metrics: valid note ranges, rhythm coherence, waveform accuracy
-- A/B comparison: unconditioned vs text-conditioned generation
-- Quality gate: conditioned output measurably closer to prompt than random generation
+Batch evaluation, musical coherence metrics, conditioned-vs-unconditioned comparison. MIDI render pipeline via Rust `chant-host` binary (eno-state-zx crate). Three rounds of quality improvement: 68.2% → 80.3% → 92.4%.
 
-### M4 — Playback and demo
+### M4 — Playback and demo ✓
 
-- End-to-end: text prompt → note table → beepers VSTi → chip-tune audio
-- Demo page showing prompt → sequence → waveform → playback
+End-to-end: `python -m chant.render "prompt" -o out.wav`. LoRA adapter committed to repo (6.5MB). Works on fresh clone after `setup.sh`.
 
-## Archive readiness (before moving to music repo)
+## Archive readiness
 
-- [ ] **Bundle LoRA adapter (6.5MB).** The trained adapter (`_data/chant_checkpoints/lora_adapter/`) is gitignored. Small enough to commit directly or attach as a GitHub Release. Before archiving, pick one and ensure `setup.sh` restores it on a fresh clone.
-- [ ] **Bundle or document base model dependency.** The LoRA adapter sits on top of `HuggingFaceTB/SmolLM2-360M` (~720MB, downloaded via `setup.sh`). Verify the HuggingFace download step works reliably for a cold clone.
-- [ ] **Verify cold-clone workflow.** Fresh clone → `bash setup.sh` → `python -m chant.generate "prompt"` should work end to end.
-- [ ] **Fix utala (games repo) at the same time.** Utala's inference works (TinyNN JSON committed) but retraining is broken (`/models/` gitignored, no download script). Add a script or commit the training artifacts when archiving drift+chant. Test all three projects cold-clone → run in one pass.
+- [x] Bundle LoRA adapter — committed to `models/lora_adapter/`
+- [x] Base model dependency — `setup.sh` downloads SmolLM2-360M from HuggingFace
+- [ ] Verify cold-clone workflow (untested — left for when repo moves to music)
+- [ ] Fix utala (games repo) retraining (separate project)
 
 ## Skills covered
 

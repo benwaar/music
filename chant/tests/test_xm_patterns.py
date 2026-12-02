@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import struct
 import math
+from pathlib import Path
 import pytest
 
 from chant.parsers.xm_patterns import (
@@ -110,7 +111,7 @@ def test_no_note_slot_returns_zeros():
 # 3. Integration test against n_chip.xm
 # ---------------------------------------------------------------------------
 
-XM_PATH = "/Users/DBenoy/src/b/chant/_data/modarchive/xm/n_chip.xm"
+XM_PATH = str(Path(__file__).resolve().parents[1] / "_data" / "modarchive" / "xm" / "n_chip.xm")
 
 
 def test_n_chip_events_non_empty():
