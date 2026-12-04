@@ -23,8 +23,8 @@ Everything is inspectable and hackable.
 | 2 | [Beepers](beepers/) | 1-bit beeper synth: Z80 ASM → Rust → VST3/CLAP plugin + MCP knowledge server | — | done |
 | 3 | [Drift](drift/) | Chip-tune generation via denoising diffusion on Mel spectrograms | Signal Hunt | done |
 | 4 | [Chant](chant/) | Text-to-chiptune via LoRA fine-tuning of a small language model | Drift, Signal Hunt, Beepers | done |
-| 5 | [Prism](prism/) | Cross-modal VAE — melody ↔ visual mapping inspired by chromesthesia | — | planning |
-| 6 | [Bloom](bloom/) | Chiptune → full production via GAN domain translation | Beepers | planning |
+| 5 | [Prism](prism/) | Cross-modal VAE — melody ↔ visual mapping inspired by chromesthesia | — | in progress |
+| 6 | [Bloom](bloom/) | Chiptune → full production via GAN domain translation | Beepers | in progress |
 
 
 ---
@@ -96,7 +96,7 @@ Cross-modal learning — melody ↔ visual mapping inspired by chromesthesia.
 
 Train a Variational Autoencoder to compress melodies into a meaningful latent space, then map that space to visual parameters (colour, energy, motion). Inspired by chromesthesia — hearing colour, seeing sound.
 
-**Status:** Planning — schema and inspiration docs ready.
+**Status:** In progress — data pipeline + pydantic schemas, agentic ML pipeline (PydanticAI, Strands, MCP).
 
 [Project folder](prism/) · [Inspiration docs](prism/docs/inspiration/)
 
@@ -110,9 +110,9 @@ Chiptune → full production via GAN domain translation.
 
 Treat spectrograms as images and learn to map from the 1-bit beeper domain to modern multi-track arrangements — the audio equivalent of pixel art to photorealistic rendering.
 
-**Status:** Planning — architecture research complete.
+**Status:** In progress — GAN architecture research, spectrogram domain translation.
 
-[Project folder](bloom/)
+[Project folder](bloom/) · [Explainers](bloom/explainers/)
 
 ---
 
