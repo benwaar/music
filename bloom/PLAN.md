@@ -67,3 +67,32 @@ The explainers written along the way and the working code are what inform future
 - Time stretch (tempo change without pitch change)
 - Random cropping of spectrogram segments
 - Noise injection at varying levels
+
+## Stage 3: Chip-to-Classical Style Transfer
+
+**add new skills to skills tree**
+
+Feed a chiptune tune from sibling projects into a model trained on classical music to shift it into a classical style while keeping the core tune recognisable, paired with an LLM-as-debugger loop and A/B testing.
+
+Data: chiptune tunes/melodies from existing projects (e.g., `beepers` / `chant` / `drift`), plus a focused classical corpus (e.g., solo piano or chamber/baroque MIDI/audio).
+
+### Phase 7: Dataset Prep + Classical Baseline
+
+- [ ] Curate a fixed test set of chiptune tunes from existing projects as a permanent benchmark
+- [ ] Build a focused classical training set (pick one coherent style/ensemble first, e.g., solo piano or string/chorale pieces)
+- [ ] Align representation (symbolic notes/tokens or mel/CQT spectrograms) and define content-preservation constraints
+- [ ] LLM-as-debugger: structured error parsing, failure context, and bounded retry/fix loops for broken conversions, alignments, and training runs
+
+### Phase 8: Classical Style Transfer Model
+
+- [ ] Train a custom model on the classical corpus for chiptune-to-classical style transfer
+- [ ] Balance content preservation (chiptune tune/motif stays audible) against style transfer (classical phrasing, harmony, or texture)
+- [ ] Render outputs to audio and inspect failure modes (lost melody, rhythmic drift, style bleed, or artifacts)
+- [ ] LLM-as-debugger: diagnose training stalls, NaN/loss spikes, or malformed outputs with structured logs and verification checks
+
+### Phase 9: A/B Testing + Evaluation
+
+- [ ] Set up A/B testing across variants (e.g., baseline vs. trained classical model, or two conditioning/representation settings) on the fixed chiptune set
+- [ ] Track blind/side-by-side preference, melodic recognisability, and classical style fit across A/B runs
+- [ ] Compare LLM-assisted debugging vs. manual debugging on time-to-fix and regression rate
+- [ ] Document findings in `docs/classical-style-transfer.md`
