@@ -73,4 +73,5 @@ The server expects to be launched from the repo root (it looks for `knowledge/ch
 
 ## Learn
 
-- [Embeddings and RAG](../explainers/embeddings-and-rag.md) — how text becomes vectors, FAISS indexing, and why this project uses sentence-transformers here but ollama in incant
+- [Z80 Assembly — Quick Reference](../docs/LEARN-ASM.md) — instruction syntax and the gotchas used in the beeper corpus
+- [Rust — Quick Reference](../docs/LEARN-RUST.md) — Rust concepts used by the MCP server implementation

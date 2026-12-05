@@ -58,10 +58,10 @@ Each engine is a standalone module. The plugin composes them.
 
 The Z80 exercises in `zx/` build each engine step by step — from a bare speaker toggle to a multi-channel synth. Reference engines in `zx/reference/` are the answer key.
 
-- [LEARN-ASM.md](explainers/LEARN-ASM.md) — Z80 assembly quick reference
+- [LEARN-ASM.md](docs/LEARN-ASM.md) — Z80 assembly quick reference
 - [LEARN-AUDIO.md](explainers/LEARN-AUDIO.md) — audio and sound design concepts
-- [LEARN-RUST.md](explainers/LEARN-RUST.md) — Rust quick reference
-- [COMPARE-ENGINES.md](explainers/COMPARE-ENGINES.md) — Z80 vs Rust with spectrogram proof
+- [LEARN-RUST.md](docs/LEARN-RUST.md) — Rust quick reference
+- [COMPARE-ENGINES.md](docs/COMPARE-ENGINES.md) — Z80 vs Rust with spectrogram proof
 
 ## Knowledge corpus
 

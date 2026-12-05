@@ -1,6 +1,6 @@
 # Music & Sound AI Lab
 
-**[View the site](https://benwaar.github.io/music/)** · **[Ringtones](https://benwaar.github.io/music/ringtones.html)**
+**[View the site for Music and Sound AI Labs](https://benwaar.github.io/music/)** 
 
 Learning AI and ML through creative projects — music, synths, and games — building transferable skills for finance and work. Audio samples from drift and chant are playable on the site.
 
@@ -29,7 +29,7 @@ Everything is inspectable and hackable.
 
 ---
 
-## Signal Hunt
+### Signal Hunt
 
 Deep Learning: CNNs and transfer learning for predictive modeling.
 
@@ -43,7 +43,7 @@ Turn raw audio into Mel spectrograms, then build up from sound classification th
 
 ---
 
-## Beepers
+### Beepers
 
 [![crates.io](https://img.shields.io/crates/v/eno-state-zx.svg)](https://crates.io/crates/eno-state-zx)
 [![docs.rs](https://docs.rs/eno-state-zx/badge.svg)](https://docs.rs/eno-state-zx)
@@ -56,11 +56,11 @@ Learn how the ZX Spectrum beeper works by building engines from scratch in Z80 A
 
 **Highlights:** 4 engines (tone, pulse width, noise, synthesis) · 14 Rust tests · MCP knowledge server · ONNX semantic search
 
-[Project folder](beepers/) · [Explainers](beepers/explainers/) · [Z80 exercises](beepers/zx/) · [Knowledge MCP](beepers/knowledge-mcp/)
+[Project folder](beepers/) · [Reference docs](beepers/docs/) · [Z80 exercises](beepers/zx/) · [Knowledge MCP](beepers/knowledge-mcp/)
 
 ---
 
-## Drift
+### Drift
 
 Generating chip-tune music from noise using diffusion models.
 
@@ -74,7 +74,7 @@ Train a denoising diffusion model on 54,000 chip-tune spectrogram segments acros
 
 ---
 
-## Chant
+### Chant
 
 Text-to-chiptune via LoRA fine-tuning.
 
@@ -88,7 +88,7 @@ Describe a chip-tune in plain English and a fine-tuned language model generates 
 
 ---
 
-## Prism
+### Prism
 
 Cross-modal learning — melody ↔ visual mapping inspired by chromesthesia.
 
@@ -102,7 +102,7 @@ Train a Variational Autoencoder to compress melodies into a meaningful latent sp
 
 ---
 
-## Bloom
+### Bloom
 
 Chiptune → full production via GAN domain translation.
 
@@ -116,20 +116,24 @@ Treat spectrograms as images and learn to map from the 1-bit beeper domain to mo
 
 ---
 
-# Eno State 
+## Eno State 
 
-Songs for games and films, the odd punk song and an occasional ballard.
+Music Featured in the [Aerythen CLI Punk Universe](https://aerythen.com/).  
 
-**Lyrics by David Benoy**
+Download Aerythen [Ringtones](https://benwaar.github.io/music/ringtones.html).
 
-Featured in the [Aerythen CLI Punk Universe](https://aerythen.com/).
+Watch Aerythen [Music Video](https://www.youtube.com/watch?v=Z-eWpPanw6I)
 
 ### Listen & Stream
 
 * **Linktree:** [All Links](https://linktr.ee/enostate)
 * **Universal Link:** [Song.link](https://song.link/jtmzgwknhjt8g)
+* **Youtube:** [Singles](https://www.youtube.com/channel/UCZRaAEfSMSM5HLSAKrh85nQ)
 * **Spotify:** [Playlist / Track](https://open.spotify.com/playlist/3NZB6jhJ4FjMazS8HllwPH?si=XzlZ6ex1SJWiKl1pOG74TQ)
 * **Amazon Music:** [Album Release](https://music.amazon.co.uk/albums/B0HKLG8Z49?marketplaceId=A1F83G8C2ARO7P&musicTerritory=GB&ref=dm_sh_RQPvr9uAS5PsdV0dZp0nVt6hE&trackAsin=B0HKKXCDFR)
+
+
+**Lyrics by David Benoy**
 
 ---
 
