@@ -40,7 +40,7 @@ Each script is idempotent — safe to re-run, skips already-downloaded files.
 
 ## Milestones
 
-See [PLAN.md](PLAN.md). Study complete through M7. M0–M7 done (M7 = test example, real captures left as personal exercise). M8+ available for future work.
+Study complete — M0–M7 done. See [FUTURE.md](FUTURE.md) for expansion ideas (M8–M11).
 
 ## CLI
 

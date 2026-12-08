@@ -3,13 +3,13 @@ export const MELODIES = [
     "title": "883 / Ti sento vivere",
     "tempo": 60,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -174,13 +174,13 @@ export const MELODIES = [
     "title": "Andre Hazes / Droomland",
     "tempo": 95,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -1465,13 +1465,13 @@ export const MELODIES = [
     "title": "Andrew Gold / Lonely Boy.1",
     "tempo": 124,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -1916,13 +1916,13 @@ export const MELODIES = [
     "title": "Aqua / Barbie Girl.2",
     "tempo": 126,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "ethereal",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -2055,13 +2055,13 @@ export const MELODIES = [
     "title": "Aqua / My Oh My.2",
     "tempo": 133,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "ethereal",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -2146,13 +2146,13 @@ export const MELODIES = [
     "title": "Bon Jovi / Blaze of Glory.4",
     "tempo": 80,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -2309,13 +2309,13 @@ export const MELODIES = [
     "title": "Boney M /  Sunny.1",
     "tempo": 100,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -6552,13 +6552,13 @@ export const MELODIES = [
     "title": "Brassens Georges / J'ai rendez-vous avec vous.1",
     "tempo": 133,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -9607,13 +9607,13 @@ export const MELODIES = [
     "title": "Britney Spears / ... Baby One More Time.7",
     "tempo": 103,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -9994,13 +9994,13 @@ export const MELODIES = [
     "title": "Camaleonti / Mamma mia.1",
     "tempo": 80,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "flowing",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -10453,13 +10453,13 @@ export const MELODIES = [
     "title": "Chicago / Hard to Say I'm Sorry   Get Away.1",
     "tempo": 75,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -10900,13 +10900,13 @@ export const MELODIES = [
     "title": "Corduroy / Money Is",
     "tempo": 135,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -13827,13 +13827,13 @@ export const MELODIES = [
     "title": "Crystals / He's a Rebel",
     "tempo": 120,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -16334,13 +16334,13 @@ export const MELODIES = [
     "title": "Elvis Presley / Jailhouse Rock.6",
     "tempo": 166,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -18793,13 +18793,13 @@ export const MELODIES = [
     "title": "G. G. Anderson / Rosalie",
     "tempo": 112,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "ethereal",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -19316,13 +19316,13 @@ export const MELODIES = [
     "title": "Genesis / Get 'Em Out by Friday",
     "tempo": 200,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -23579,13 +23579,13 @@ export const MELODIES = [
     "title": "Genesis / I Can't Dance.4",
     "tempo": 106,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "ethereal",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -25254,13 +25254,13 @@ export const MELODIES = [
     "title": "Genesis / Many Too Many.2",
     "tempo": 60,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "expansive",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -25973,13 +25973,13 @@ export const MELODIES = [
     "title": "Green Day / Geek Stink Breath",
     "tempo": 131,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -27976,13 +27976,13 @@ export const MELODIES = [
     "title": "Herman / I Got News for You",
     "tempo": 63,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -28619,13 +28619,13 @@ export const MELODIES = [
     "title": "Jewel / Down So Long",
     "tempo": 156,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -29022,13 +29022,13 @@ export const MELODIES = [
     "title": "Jodeci / Come & Talk to Me",
     "tempo": 87,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "flowing",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -29605,13 +29605,13 @@ export const MELODIES = [
     "title": "Madness / House of Fun",
     "tempo": 104,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "moderate",
+      "character": "mixed",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -29996,13 +29996,13 @@ export const MELODIES = [
     "title": "Madonna / Rescue Me.1",
     "tempo": 116,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "ethereal",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -30375,13 +30375,13 @@ export const MELODIES = [
     "title": "Orchestral Manoeuvres in the Dark / Enola Gay",
     "tempo": 140,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "medium",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -30506,13 +30506,13 @@ export const MELODIES = [
     "title": "Rod Stewart / Tom Traubert's Blues (Waltzing Matilda)",
     "tempo": 120,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -30665,13 +30665,13 @@ export const MELODIES = [
     "title": "Roxette / How Do You Do.4",
     "tempo": 126,
     "analysis": {
-      "mood": "unknown",
+      "mood": "bright",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "ethereal",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -30740,13 +30740,13 @@ export const MELODIES = [
     "title": "Smokie / Living Next Door To Alice.2",
     "tempo": 125,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "flowing",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -31255,13 +31255,13 @@ export const MELODIES = [
     "title": "The Cranberries / The Icicle Melts",
     "tempo": 97,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "angular",
+      "character": "structured",
+      "imagery": "open",
+      "rhythm": "steady"
     },
     "notes": [
       {
@@ -31442,13 +31442,13 @@ export const MELODIES = [
     "title": "Vangelis / To The Unknown Man.1",
     "tempo": 84,
     "analysis": {
-      "mood": "unknown",
+      "mood": "melancholic",
       "style": null,
-      "energy": null,
-      "movement": null,
-      "character": null,
-      "imagery": null,
-      "rhythm": null
+      "energy": "low",
+      "movement": "moderate",
+      "character": "structured",
+      "imagery": "ethereal",
+      "rhythm": "steady"
     },
     "notes": [
       {

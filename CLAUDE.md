@@ -5,9 +5,9 @@
 | Project | What | Status |
 |---------|------|--------|
 | signal-hunt | Audio classifier — CNNs, chord detection, browser inference | ✅ |
-| chant | Text-to-music — LoRA fine-tuning, structured LLM output | 🔧 |
+| chant | Text-to-music — LoRA fine-tuning, structured LLM output | ✅ |
 | beepers | Chip audio — Z80 ASM, Rust port, 1-bit synthesis | 🔧 |
-| drift | Diffusion models — generative audio | 📋 |
+| drift | Diffusion models — generative audio | ✅ |
 | prism | Cross-modal music — VAE latent space, visual↔audio mapping | ✅ |
 | bloom | Chip-audio style transfer — GANs, CycleGAN, spectrogram domain | 🔧 |
 
