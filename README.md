@@ -23,7 +23,7 @@ Everything is inspectable and hackable.
 | 2 | [Beepers](beepers/) | 1-bit beeper synth: Z80 ASM → Rust → VST3/CLAP plugin + MCP knowledge server | — | done |
 | 3 | [Drift](drift/) | Chip-tune generation via denoising diffusion on Mel spectrograms | Signal Hunt | done |
 | 4 | [Chant](chant/) | Text-to-chiptune via LoRA fine-tuning of a small language model | Drift, Signal Hunt, Beepers | done |
-| 5 | [Prism](prism/) | Cross-modal VAE — melody ↔ visual mapping inspired by chromesthesia | — | in progress |
+| 5 | [Prism](prism/) | Cross-modal VAE — melody ↔ visual mapping inspired by chromesthesia | — | done |
 | 6 | [Bloom](bloom/) | Chiptune → full production via GAN domain translation | Beepers | in progress |
 
 
@@ -92,13 +92,13 @@ Describe a chip-tune in plain English and a fine-tuned language model generates 
 
 Cross-modal learning — melody ↔ visual mapping inspired by chromesthesia.
 
-`VAE` · `cross-modal` · `latent spaces` · `representation learning` · `chromesthesia`
+`VAE` · `cross-modal` · `latent spaces` · `representation learning` · `chromesthesia` · `ONNX` · `browser inference`
 
-Train a Variational Autoencoder to compress melodies into a meaningful latent space, then map that space to visual parameters (colour, energy, motion). Inspired by chromesthesia — hearing colour, seeing sound.
+Train a Variational Autoencoder to compress melodies into a meaningful latent space, then map that space to visual parameters (colour, energy, motion). Inspired by chromesthesia — hearing colour, seeing sound. The trained model runs in the browser — pick a melody and watch it paint a Rothko-style colour field.
 
-**Status:** In progress — data pipeline + pydantic schemas, agentic ML pipeline (PydanticAI, Strands, MCP).
+**Highlights:** 286 Lakh MIDI melodies · GRU-VAE + cross-modal MLP · 257KB ONNX model · ~2ms browser inference · [live demo](https://benwaar.github.io/music/prism/)
 
-[Project folder](prism/) · [Inspiration docs](prism/docs/inspiration/)
+[Project folder](prism/) · [Explainers](prism/explainers/) · [Inspiration docs](prism/docs/inspiration/)
 
 ---
 

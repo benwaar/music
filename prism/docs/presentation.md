@@ -56,26 +56,38 @@ style: |
 
 **Cross-modal learning — audio to visual through shared latent spaces**
 
-A VAE that learns what melodies look like, inspired by chromesthesia.
+A VAE (variational autoencoder) that learns what melodies look like, inspired by chromesthesia.
+
+---
+
+## Chromesthesia — hearing colour
+
+Some people genuinely see colour when they hear music. It's called **chromesthesia** — a form of synaesthesia where sound triggers a visual experience. A C major chord might look golden; a minor key might feel deep blue.
+
+This isn't metaphor. Neuroscience research shows these cross-modal associations are consistent within individuals — the same person sees the same colours for the same sounds, every time. The mappings are personal but stable.
+
+**The inspiration:** if the brain can build a bridge between sound and colour, can a neural network learn one too? Not by copying human mappings, but by discovering its own — from the structure of the music itself.
+
+That's what Prism does.
 
 ---
 
 ## The vision
 
-Multimodal AI translates between images, text, and audio through **latent spaces** — shared internal representations where meaning is encoded as geometry. That's how an LLM takes a sunset image and writes music for it. Powerful, but opaque.
+Multimodal AI translates between images, text, and audio through **latent spaces** — shared internal representations where meaning is encoded as geometry. That's how an LLM takes a sunset image and writes music inspired by it that just fits. Powerful, but opaque.
 
-Prism makes it visible. We built a small neural network that compresses melodies into a 32-dimensional space we can inspect, walk through, and sample from. Then we mapped it to colour.
+Prism makes this visible. We built a small neural network that compresses melodies into a 32-dimensional space we can inspect, walk through, and sample from. Then we mapped it to colour.
 
 **What we proved:**
 - Similar melodies cluster together by feel, not by notes
-- A cross-modal head maps melody encodings to visual parameters
+- A second network learned to translate melody feel into colour, brightness, and motion
 - The same dimensions art historians found in Rothko's work emerged independently from the data
 
 ---
 
 ## The vision — what it looks like
 
-![bg right:55% contain](../_data/plots/demo_rothko.png)
+![bg right:55% contain](images/demo_rothko.png)
 
 Each melody produces a unique Rothko-style colour field painting.
 
@@ -86,7 +98,7 @@ Each melody produces a unique Rothko-style colour field painting.
 
 ---
 
-A study of representation learning — training a Variational Autoencoder (VAE) to compress melodies into a meaningful latent space, then mapping that space to visual parameters.
+A VAE (variational autoencoder) is a generative neural network that compresses data into a smooth, probabilistic latent space and reconstructs or generates new data from it. We trained one to compress melodies into a meaningful latent space, then mapped that space to visual parameters.
 
 The name comes from a prism splitting light — here we split audio through a visual lens.
 
@@ -172,12 +184,27 @@ Learn it on melodies where you can hear and see the results. Apply it to data wh
 
 A typed data pipeline that turns raw melody files into training-ready tensors.
 
-- **Pydantic schemas** for melodies, notes, and 7 perceptual analysis dimensions (mood, energy, rhythm, imagery...)
+- **Pydantic schemas** — strict data contracts that define exactly what a melody looks like in code: pitch, duration, tempo, and 7 perceptual dimensions (mood, energy, rhythm, imagery...). If a field is missing or the wrong type, it fails immediately — not silently during training
 - **Label-driven encoding** — each melody has semantic tags describing how it sounds and feels
 - **PyTorch Dataset** pads, encodes, and splits the corpus reproducibly
 - **Validation pipeline** — if a melody is malformed, it fails fast with a clear error
 
 The goal: a foundation where every piece of data has a known shape and known labels before it reaches the model.
+
+---
+
+## The data — real melodies, real music
+
+**Source:** 1,000 MIDI files from the [Lakh Clean MIDI Dataset](https://colinraffel.com/projects/lmd/) — a curated subset of real songs by real artists, widely used in music information retrieval research. Free, public, reproducible.
+
+**What each melody contains:**
+- **Notes** — pitch (C4, F#5, Bb3...) and duration in beats
+- **Tempo** — beats per minute (40–300)
+- **7 perceptual labels** — mood, energy, movement, character, imagery, rhythm, style. Auto-derived from the music using established musicology features (Whyatt & Harrison 2026)
+
+**Why real data?** We started with synthetic melodies generated algorithmically. They scored *higher* on quality metrics — but they were too clean. Real music is messier, more varied, and more interesting.
+
+**956 melodies survived validation.** Augmented to ~3,800 via transposition and tempo scaling.
 
 ---
 
@@ -199,8 +226,6 @@ A VAE that compresses melodies into a meaningful latent space, plus tooling to e
 
 ## What we built — Phase 3
 
-Validated data quality and switched from synthetic to real music.
-
 - **Melody quality scoring** using established musicology features (Whyatt & Harrison 2026, based on FANTASTIC, jSymbolic, and other peer-reviewed toolboxes) — tonal clarity, stepwise motion, rhythm variability, pitch range
 - **1,000 real MIDI files** imported from the Lakh Clean MIDI Dataset (real songs, real artists)
 - **Comparison** — synthetic melodies scored higher but were *too clean* — algorithmically generated to tick boxes, not to capture genuine musical structure
@@ -210,40 +235,64 @@ The quality scoring exposed a bias in the training data before it could poison t
 
 ---
 
-## What's next
+## What we built — Agentic Track
 
-| Phase | Focus | Status |
-|-------|-------|--------|
-| **6** | PydanticAI agent enhancements | Experiment logging, hyperparam agent, multi-provider |
-| **7** | Strands agent + pipeline automation | Model-driven agent loop, observability |
-| **8** | FastMCP server + RAG memory | Expose pipeline as MCP tools, vector search over experiments |
-| **9** | Personalised chromesthesia | Calibration UI, adapted palettes, reverse direction (image → melody) |
-| **10** | Cross-modal refinements | Research-backed improvements from Sarno (2006), Hubbard (1996) |
+Phases 6–8 added a full agentic layer on top of the ML pipeline. **255 tests, mypy clean.**
+
+| Layer | Tool | What it does |
+|-------|------|-------------|
+| Agent framework | PydanticAI | Typed agents — experiment logging, hyperparam suggestion, structured I/O |
+| Agent loop | Strands | Model-driven pipeline orchestration — the LLM decides what to run next |
+| Tool server | FastMCP | ML pipeline exposed as 8 MCP tools — any LLM client can call them |
+| Memory | RAG (sentence-transformers) | Semantic search over experiment history — avoids repeating failed configs |
+| Observability | OpenTelemetry + Logfire | Every agent decision and tool call traced with gen_ai.* conventions |
 
 ---
 
-## Status
+## Agentic architecture
 
-| Done | What |
-|------|------|
-| ✓ | Chromesthesia research and inspiration docs |
-| ✓ | Melody schema design (pitch, duration, 7 semantic dimensions) |
-| ✓ | Pydantic data pipeline — loader, encoder, labels, PyTorch Dataset |
-| ✓ | GRU-based VAE — encoder, decoder, reparameterisation, ELBO loss |
-| ✓ | Training loop with epoch tracking and best-model selection |
-| ✓ | Data augmentation — transposition, tempo scaling, corpus expansion |
-| ✓ | Music theory validator — key coherence, intervals, rhythm, range |
-| ✓ | 956 real MIDI files imported from Lakh Clean MIDI Dataset |
-| ✓ | VAE retrained on real data — 5–7 latent clusters by mood/energy |
-| ✓ | Generation quality above corpus average (0.698 vs 0.656) |
-| ✓ | Interpolation smooth — min cosine similarity 0.927 |
-| ✓ | Cross-modal head — melody latent → 5 visual parameters |
-| ✓ | Brightness correlation r=0.71 (strongest signal) |
-| ✓ | Rothko-style visualisation — melody → colour field painting |
-| ✓ | PydanticAI experiment agent — multi-provider (Ollama/Claude/GLM) |
-| | PydanticAI agent enhancements — experiment logging, hyperparam agent |
-| | Strands agent — model-driven pipeline execution |
-| | FastMCP server — expose pipeline as MCP tools |
-| | Personalised chromesthesia — calibration, reverse direction |
+```
+User request
+    ↓
+Strands Pipeline Agent (model-driven decisions)
+    ↓
+FastMCP Server (8 tools, 2 resources)
+    ↓                              ↓
+ML Pipeline                   RAG Memory
+(load → train → evaluate     (search experiments,
+ → cross-modal → generate)    avoid repeating configs)
+    ↓
+OTel traces (Logfire)
+```
+
+---
+
+## What we learned
+
+- **PydanticAI Harness SDK** replaces most custom agent infrastructure — SubAgents, Memory, and Logfire are built in, no manual wiring needed
+- **Strands Graph pattern** recommended for multi-agent orchestration — not Swarm. Graph gives explicit state flow; Swarm is too unpredictable for ML pipelines
+- **FastMCP v4.2.x** is production-ready — decorator tools, OAuth, pytest integration all work out of the box
+- **Plain Python RAG** (sentence-transformers + cosine similarity) works at this scale — no vector DB needed, 50 experiments fit in memory
+- Explainers: `explainers/pydantic-harness-sdk.md`, `explainers/strands-multi-agent-patterns.md`
+
+---
+
+## Demo
+
+```bash
+# MCP server — expose the pipeline
+python -m prism.mcp.server
+
+# Hyperparam suggestion — agent reads history, proposes next config
+python -m prism.demo.suggest_hyperparams
+
+# Pipeline tools — train and evaluate
+python -m prism.demo.run_pipeline
+
+# Search experiment memory
+python -m prism.demo.search_memory "high learning rate experiments"
+```
+
+---
 
 *The hard part isn't the neural network. It's designing a representation that captures what music means — not just what it sounds like.*

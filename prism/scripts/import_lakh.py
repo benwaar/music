@@ -46,15 +46,11 @@ def _corpus_stats(melody_scores: list[MelodyScore]) -> dict[str, Any]:
     return {
         "count": len(melody_scores),
         "overall_score": _field_stats([s.overall_score for s in melody_scores]),
-        "key_coherence": _field_stats([s.key_coherence for s in melody_scores]),
-        "rhythm_regularity": _field_stats([s.rhythm_regularity for s in melody_scores]),
-        "large_leap_fraction": _field_stats([s.large_leap_fraction for s in melody_scores]),
-        "flag_large_leaps_pct": round(
-            100.0 * sum(1 for s in melody_scores if s.flag_large_leaps) / max(len(melody_scores), 1), 1
-        ),
-        "in_singable_range_pct": round(
-            100.0 * sum(1 for s in melody_scores if s.in_singable_range) / max(len(melody_scores), 1), 1
-        ),
+        "proportion_inscale": _field_stats([s.proportion_inscale for s in melody_scores]),
+        "stepwise_motion": _field_stats([s.stepwise_motion for s in melody_scores]),
+        "tonal_clarity": _field_stats([s.tonal_clarity for s in melody_scores]),
+        "pitch_range": _field_stats([float(s.pitch_range) for s in melody_scores]),
+        "npvi": _field_stats([s.npvi for s in melody_scores]),
     }
 
 
@@ -132,15 +128,18 @@ def step_report(imported: list[MelodyScore], synthetic: list[MelodyScore]) -> No
     imp_stats = _corpus_stats(imported)
     syn_stats = _corpus_stats(synthetic)
 
+    def _safe_delta(key: str) -> float:
+        imp_val = imp_stats.get(key, {}).get("mean", 0.0)
+        syn_val = syn_stats.get(key, {}).get("mean", 0.0)
+        return round(imp_val - syn_val, 4)
+
     report: dict[str, Any] = {
         "imported": imp_stats,
         "synthetic": syn_stats,
         "comparison": {
-            "overall_score_delta": round(imp_stats["overall_score"]["mean"] - syn_stats["overall_score"]["mean"], 4),
-            "key_coherence_delta": round(imp_stats["key_coherence"]["mean"] - syn_stats["key_coherence"]["mean"], 4),
-            "rhythm_regularity_delta": round(
-                imp_stats["rhythm_regularity"]["mean"] - syn_stats["rhythm_regularity"]["mean"], 4
-            ),
+            "overall_score_delta": _safe_delta("overall_score"),
+            "proportion_inscale_delta": _safe_delta("proportion_inscale"),
+            "stepwise_motion_delta": _safe_delta("stepwise_motion"),
         },
     }
 
@@ -155,24 +154,22 @@ def step_report(imported: list[MelodyScore], synthetic: list[MelodyScore]) -> No
 
     checks = [
         ("Overall score", "overall_score"),
-        ("Key coherence", "key_coherence"),
-        ("Rhythm regularity", "rhythm_regularity"),
-        ("Large leap fraction", "large_leap_fraction"),
+        ("Proportion in-scale", "proportion_inscale"),
+        ("Stepwise motion", "stepwise_motion"),
+        ("Tonal clarity", "tonal_clarity"),
+        ("nPVI", "npvi"),
     ]
 
     print(f"{'Check':<24} {'Imported':>10} {'Synthetic':>10} {'Delta':>10}")
     print("-" * 60)
 
     for label, key in checks:
-        imp = imp_stats[key]["mean"]
-        syn = syn_stats[key]["mean"]
+        imp = imp_stats.get(key, {}).get("mean", 0.0)
+        syn = syn_stats.get(key, {}).get("mean", 0.0)
         delta = imp - syn
         sign = "+" if delta >= 0 else ""
         print(f"{label:<24} {imp:>10.4f} {syn:>10.4f} {sign}{delta:>9.4f}")
 
-    print("-" * 60)
-    print(f"{'Singable range %':<24} {imp_stats['in_singable_range_pct']:>9.1f}% {syn_stats['in_singable_range_pct']:>9.1f}%")
-    print(f"{'Large leaps flagged %':<24} {imp_stats['flag_large_leaps_pct']:>9.1f}% {syn_stats['flag_large_leaps_pct']:>9.1f}%")
     print("-" * 60)
     print(f"{'Sample size':<24} {imp_stats['count']:>10} {syn_stats['count']:>10}")
     print("=" * 60)

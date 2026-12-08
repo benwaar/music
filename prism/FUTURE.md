@@ -1,5 +1,10 @@
 # Future Work
 
+# Explore personal Chromoatic Mapping
+
+- **Chromesthesia loop** — personalised colour-sound mapping, inverse cross-modal head (image → melody), calibration UI.
+
+
 ## Cross-Modal Refinements (Sarno-informed)
 
 Review lessons learned and apply research-backed improvements to the cross-modal mapping. Derived from Sarno (2006), Hubbard (1996), and our own PoC findings.

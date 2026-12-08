@@ -1,5 +1,35 @@
 # LOG — Session History
 
+## Session 10 — Phase 8: FastMCP Server + RAG Memory (2026-12-08)
+
+Exposed the full pipeline via MCP protocol with semantic memory. **DPP-13113 spike complete — all deliverables met.**
+
+1. **FastMCP server** — 8 tools (load_data, train_vae, evaluate, cross_modal_map, generate_melody, experiment_history, search_memory, remember_experiment) + 2 resources (corpus-info, experiment-history). FastMCP 4.2.5, decorator-based registration, stdio + HTTP transports
+2. **RAG memory** — sentence-transformers (all-MiniLM-L6-v2) embeddings + numpy cosine similarity over experiment history. Lazy model loading, JSON persistence, search + add API
+3. **Memory integration** — search_memory + remember_experiment wired into MCP server. Save → remember → search roundtrip tested
+4. **Gate** — 255 tests green
+
+## Session 9 — Phase 7: Strands Agent + Pipeline Automation (2026-12-08)
+
+Wrapped pipeline as Strands tools, built agent, added OTel observability.
+
+1. **Pipeline tools** — 5 `@tool` functions wrapping existing prism modules (load_corpus, train_model, evaluate_model, cross_modal_map, suggest_next_experiment). JSON-serialisable returns, error handling
+2. **Strands agent** — model-driven pipeline orchestrator with system prompt guiding the 5-step flow. create_pipeline_agent factory + run_pipeline wrapper
+3. **OTel observability** — configure_observability setup (Logfire + console exporter), trace_tool_call context manager with `gen_ai.*` semantic conventions, InMemorySpanExporter for test assertions
+4. **Multi-agent patterns** — researched 4 Strands patterns (agent-as-tool, workflow, graph, swarm). Recommended: workflow for Phase 7, graph for Phase 9. Explainer written
+5. **Gate** — 237 tests green, mypy clean
+
+## Session 8 — Phase 6: PydanticAI Agent Enhancements (2026-12-08)
+
+Enhanced the PydanticAI experiment agent with logging, hyperparam suggestion, and multi-provider support. Researched Harness SDK.
+
+1. **Experiment logger** — ExperimentLog schema wrapping ExperimentResult with UUID, duration, provider. save/load/list/best operations over JSON files. 9 tests
+2. **Hyperparam agent** — PydanticAI agent reads experiment history, formats as LLM context, suggests next config via HyperparamSuggestion structured output. 7 tests
+3. **Provider smoke tests** — Ollama, Claude (direct + gateway), GLM configs verified without real API keys. ProviderConfig immutability confirmed. 6 tests
+4. **Harness SDK explainer** — mapped capabilities to phases 6–9. Key finding: SubAgents, Memory/FileMemoryStore, Logfire, pydantic-graph replace planned custom builds
+5. **Plan updates** — refined phases 6–9 with Dec 2026 ecosystem research. 5 web sources consulted. Phase 9 split into orchestration (spike) and product vision (stretch)
+6. **Gate** — 212 tests green, mypy clean
+
 ## Session 7 — Phase 5: Cross-Modal Head (2026-11-30)
 
 Mapped melody latent vectors to visual parameters. **Milestone: PoC end-to-end — melody in, visual params out.**

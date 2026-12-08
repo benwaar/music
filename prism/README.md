@@ -4,6 +4,8 @@ LLMs already translate between images, text, and audio through internal latent r
 
 We train a Variational Autoencoder (VAE) on real melody data to learn a latent space we can plot, walk through, sample from, and measure. The intuition comes from [chromesthesia](https://en.wikipedia.org/wiki/Chromesthesia) — the synaesthetic perception where sound triggers colour — and later we'll explore that cross-modal mapping with our own model.
 
+**[Live demo](https://benwaar.github.io/music/prism/)** — pick a melody and watch the model paint it (runs in-browser via ONNX Runtime WASM).
+
 See [explainers/prism-vision.md](explainers/prism-vision.md) for the full concept.
 
 ## What we're learning
@@ -15,18 +17,19 @@ See [explainers/prism-vision.md](explainers/prism-vision.md) for the full concep
 | **Cross-modal mapping** | Shared representations between audio and visual domains | How an LLM can take an image and produce music — the bridge is the latent space |
 | **Representation learning** | Learned features vs hand-crafted ones | When to trust the model vs engineer the features |
 
-### Agentic AI track (upcoming)
+### Agentic AI track
 
-Once the ML PoC proves out, an agentic layer wraps the pipeline:
+An agentic layer wraps the ML pipeline, built across Phases 6–8:
 
-| Layer | Tool | Role |
-|-------|------|------|
-| Agent framework | PydanticAI | Typed agents with structured I/O |
-| Agent loop | Strands | Model-driven decisions, not hardcoded scripts |
-| Tool server | FastMCP | Expose the ML pipeline as MCP tools |
-| Memory | LightRAG | Knowledge-graph RAG over experiment history |
+| Layer | Tool | What it does |
+|-------|------|-------------|
+| Agent framework | PydanticAI | Experiment logging, hyperparam suggestion, structured I/O |
+| Agent loop | Strands | Model-driven pipeline orchestration with 5 tool functions |
+| Tool server | FastMCP | 8 MCP tools + 2 resources, stdio + HTTP transports |
+| Memory | RAG (sentence-transformers) | Semantic search over experiment history |
+| Observability | OpenTelemetry + Logfire | gen_ai.* traces on every agent decision and tool call |
 
-See [explainers/phase2-pydantic-ai.md](explainers/phase2-pydantic-ai.md) for the agent framework.
+See [explainers/pydantic-harness-sdk.md](explainers/pydantic-harness-sdk.md) and [explainers/strands-multi-agent-patterns.md](explainers/strands-multi-agent-patterns.md).
 
 ## Data
 
@@ -34,11 +37,14 @@ See [explainers/phase2-pydantic-ai.md](explainers/phase2-pydantic-ai.md) for the
 
 ## Current state
 
-**Phase 4 complete** — VAE trained on real data, latent space validated:
-- t-SNE shows 5–7 distinct clusters by mood and energy
-- Interpolation between contrasting melodies transitions smoothly
-- Generated samples score above the corpus average on music theory validation
-- Next: cross-modal head (melody → visual parameters)
+**Phase 8 complete** — full agentic pipeline operational:
+- PydanticAI agent suggests hyperparams based on experiment history
+- Strands agent orchestrates the full pipeline (model-driven, not scripted)
+- FastMCP server exposes 8 tools — any MCP client can call the pipeline
+- RAG memory avoids repeating failed experiments via semantic search
+- 255 tests, strict type checking, all green
+
+Next: Phase 9b (personalised chromesthesia) or Phase 10 (browser export).
 
 See [PLAN.md](PLAN.md) for the roadmap and [LOG.md](LOG.md) for session history.
 
@@ -48,6 +54,27 @@ See [PLAN.md](PLAN.md) for the roadmap and [LOG.md](LOG.md) for session history.
 - Pydantic 2.x — data schemas and validation
 - matplotlib — latent space visualisation
 - melody-features — music theory analysis (Whyatt & Harrison 2026)
+- PydanticAI — typed agent framework with structured output
+- Strands Agents — model-driven agent loop (AWS)
+- FastMCP — MCP protocol server
+- sentence-transformers — embedding-based RAG memory
+- OpenTelemetry + Logfire — agent observability
+
+## Demo
+
+```bash
+# Pipeline tools demo — load, train, evaluate, cross-modal
+python -m prism.demo.run_pipeline
+
+# Hyperparam suggestion — agent reads history, proposes next config
+python -m prism.demo.suggest_hyperparams
+
+# Search experiment memory
+python -m prism.demo.search_memory "high learning rate experiments"
+
+# MCP server — expose the pipeline to any LLM client
+python -m prism.demo.mcp_server
+```
 
 ## Explainers
 
@@ -67,6 +94,8 @@ Each session produces concept explainers — one per ML/agentic concept, with re
 | [phase1-tensor-encoding](explainers/phase1-tensor-encoding.md) | Converting music to tensors |
 | [phase1-schemas](explainers/phase1-schemas.md) | Schema-driven data pipelines |
 | [phase1-dataset](explainers/phase1-dataset.md) | PyTorch Dataset interface |
+| [pydantic-harness-sdk](explainers/pydantic-harness-sdk.md) | PydanticAI Harness SDK — capabilities mapped to Prism phases |
+| [strands-multi-agent-patterns](explainers/strands-multi-agent-patterns.md) | Strands multi-agent patterns — agent-as-tool, workflow, graph, swarm |
 
 ## Sibling projects
 

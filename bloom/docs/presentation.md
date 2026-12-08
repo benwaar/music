@@ -54,7 +54,7 @@ style: |
 
 # Bloom
 
-**Chiptune to full production via GAN domain translation**
+**Chiptune to full production via GAN (generative adversarial network) domain translation**
 
 Take a 1-bit beeper track and blow it up to a modern multi-track arrangement.
 
@@ -62,7 +62,7 @@ Take a 1-bit beeper track and blow it up to a modern multi-track arrangement.
 
 ## What this will be
 
-Audio domain translation using spectrogram-based GANs. Treat spectrograms as images and learn to map from the chiptune domain to the full-production domain — the audio equivalent of pixel art to photorealistic rendering.
+A GAN (generative adversarial network) pits two neural networks against each other — one generates fakes, one detects them — until the fakes are indistinguishable from real data. We use this for audio domain translation: spectrogram-based GANs treat spectrograms as images and learn to map from the chiptune domain to the full-production domain — the audio equivalent of pixel art to photorealistic rendering.
 
 | Component | Detail |
 |-----------|--------|
