@@ -24,60 +24,43 @@
     <main id="main-content">
 
     <!-- ============================================================
-         OPEN SOURCE
+         HIGHLIGHTS
          ============================================================ -->
     <section class="container">
-      <h2 class="section-title">Open Source</h2>
+      <h2 class="section-title">Highlights</h2>
 
-      <div class="card-group">
-        <div class="card">
-          <h3>Eno State ZX</h3>
-          <div class="tags">
-            Z80 assembly &middot; Rust &middot; VST3/CLAP &middot; 1-bit audio
-            &middot; beeper engines
-          </div>
-          <a
-            href="https://crates.io/crates/eno-state-zx"
-            class="badge"
-            target="_blank"
-            rel="noopener"
-          >
-            <img
-              src="https://img.shields.io/crates/v/eno-state-zx.svg"
-              alt="crates.io version"
-            />
-          </a>
-          <p>
-            1-bit ZX Spectrum beeper synth. Four engines built from Z80 assembly
-            first principles, then ported to Rust as a VST3/CLAP plugin. Same
-            algorithms, same tone tables, same sound.
-          </p>
-          <div class="stat">
-            4 engines &middot; 14 Rust tests &middot; MCP knowledge server
-          </div>
-          <div class="link-row">
-            <a
-              href="https://github.com/benwaar/music/tree/main/beepers"
-              class="link-secondary"
-              target="_blank"
-              rel="noopener"
-              >Source</a
-            >
-            <a
-              href="https://docs.rs/eno-state-zx"
-              class="link-secondary"
-              target="_blank"
-              rel="noopener"
-              >docs.rs</a
-            >
-            <a
-              href="https://github.com/benwaar/music/tree/main/beepers/explainers"
-              class="link-secondary"
-              target="_blank"
-              rel="noopener"
-              >Explainers</a
-            >
-          </div>
+      <div class="highlight-row">
+        <div class="highlight-tile">
+          <a href="eno-state/"><img src="logos/beepers.svg" alt="Beepers" width="80" height="46" class="highlight-logo" /></a>
+          <span>
+            <strong class="highlight-title">Beepers: Synth (VST3/CLAP plugin)</strong>
+            <span class="highlight-tags">1-bit synth &middot; 4 engines &middot; crates.io</span>
+            <span class="highlight-links">
+              <a href="eno-state/">Open source project &rarr;</a>
+              <a href="#beepers">Details</a>
+            </span>
+          </span>
+        </div>
+        <div class="highlight-tile">
+          <a href="prism/"><img src="logos/prism.svg" alt="Prism" width="80" height="46" class="highlight-logo" /></a>
+          <span>
+            <strong class="highlight-title">Prism: Melody to Colour</strong>
+            <span class="highlight-tags">VAE &middot; cross-modal &middot; browser inference</span>
+            <span class="highlight-links">
+              <a href="prism/">Live demo &rarr;</a>
+              <a href="#prism">Details</a>
+            </span>
+          </span>
+        </div>
+        <div class="highlight-tile">
+          <a href="https://aerythen.com/" target="_blank" rel="noopener"><img src="logos/aerythen.svg" alt="Aerythen" width="108" height="161" class="highlight-logo highlight-logo--portrait" /></a>
+          <span>
+            <strong class="highlight-title">Aerythen: Akesi and Lipu Games</strong>
+            <span class="highlight-tags">Games &middot; Classic ML &middot; RL</span>
+            <span class="highlight-links">
+              <a href="https://aerythen.com/" target="_blank" rel="noopener">Play &rarr;</a>
+            </span>
+          </span>
         </div>
       </div>
     </section>
@@ -263,7 +246,7 @@
       <h3 class="section-subtitle">Audio &amp; Music Labs</h3>
 
       <div class="card-group card-group--spaced">
-        <div class="card">
+        <div class="card" id="beepers">
           <div class="card-header">
             <img src="logos/beepers.svg" alt="Beepers logo" class="card-logo" />
             <div>
@@ -293,10 +276,15 @@
             search, FAISS embeddings, and a curated Z80/Spectrum/WASM corpus.
           </p>
           <div class="stat">
-            4 engines &middot; 14 Rust tests &middot; MCP server &middot;
+            4 engines &middot; 42 Rust tests &middot; MCP server &middot;
             semantic search &middot; knowledge corpus
           </div>
           <div class="link-row">
+            <a
+              href="eno-state/"
+              class="link-secondary"
+              >Open Source project page</a
+            >
             <a
               href="https://github.com/benwaar/music/tree/main/beepers"
               class="link-secondary"
@@ -456,7 +444,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="prism">
           <div class="card-header">
             <img src="logos/prism.svg" alt="Prism logo" class="card-logo" />
             <div>

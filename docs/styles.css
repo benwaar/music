@@ -82,7 +82,7 @@ main {
 }
 
 .site-header {
-  text-align: center;
+  text-align: left;
   padding-bottom: 8px;
 }
 
@@ -160,6 +160,74 @@ a:focus-visible {
   outline-offset: 2px;
   border-radius: 2px;
 }
+/* ── Highlights ─────────────────────────────────────────── */
+
+.highlight-row {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.highlight-tile {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  flex: 1;
+  min-width: 260px;
+  transition: border-color 0.2s;
+}
+
+.highlight-tile:hover {
+  border-color: var(--accent);
+}
+
+.highlight-logo {
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.highlight-tile > a {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.highlight-logo--portrait {
+  padding-top: 20px;
+}
+
+.highlight-title {
+  color: var(--text-primary);
+}
+
+.highlight-tags {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.highlight-links {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 6px;
+  font-size: 0.8rem;
+}
+
+.highlight-links a:first-child {
+  color: var(--accent);
+}
+
+.highlight-links a:not(:first-child) {
+  color: var(--text-secondary);
+}
+
+/* ── Links ─────────────────────────────────────────────── */
 
 .link-row {
   display: flex;
@@ -517,6 +585,26 @@ a.tree-status:hover {
 
   .card-logo {
     width: 56px;
+  }
+
+  .highlight-tile {
+    min-width: unset;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .highlight-tile > a {
+    width: 100px;
+  }
+
+  .highlight-logo {
+    width: 100%;
+    height: auto;
+  }
+
+  .highlight-logo--portrait {
+    width: 70px;
+    padding-top: 10px;
   }
 
   .study-table {

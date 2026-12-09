@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eno State: Beepers | 1-Bit ZX Spectrum Synth</title>
+    <meta
+      name="description"
+      content="1-bit ZX Spectrum beeper synth engines in Rust. Four engines from Z80 assembly, VST3/CLAP plugin, WASM device."
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="container site-header">
+      <img src="logo-outline.svg" alt="" width="140" height="80" style="opacity:0.6;margin-bottom:8px" />
+      <h1>Eno State: Beepers</h1>
+      <p>1-bit ZX Spectrum beeper synth — four engines built from Z80 assembly first principles, ported to Rust.</p>
+    </header>
+
+    <main id="main-content">
+      <section class="container">
+        <a
+          href="https://crates.io/crates/eno-state-zx"
+          class="badge"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src="https://img.shields.io/crates/v/eno-state-zx.svg"
+            alt="crates.io version"
+          />
+        </a>
+
+        <h2 class="section-title">Engines</h2>
+        <table class="study-table">
+          <thead>
+            <tr><th scope="col">#</th><th scope="col">Engine</th><th scope="col">Concept</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Oscillator</td><td>Period countdown, 2-channel interleave</td></tr>
+            <tr><td>2</td><td>Pulse width</td><td>Asymmetric hi/lo periods for timbre control</td></tr>
+            <tr><td>3</td><td>Noise &amp; SFX</td><td>PRNG percussion, pitch sweeps</td></tr>
+            <tr><td>4</td><td>Synthesis</td><td>Envelopes, vibrato, accent, tone+noise mix</td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="section-title">Install</h2>
+        <pre style="background: var(--bg-primary); padding: 1rem; border-radius: 8px; overflow-x: auto;"><code>cargo add eno-state-zx</code></pre>
+        <p style="margin-top: 0.5rem;">For <code>no_std</code> (WASM / embedded):</p>
+        <pre style="background: var(--bg-primary); padding: 1rem; border-radius: 8px; overflow-x: auto;"><code>cargo add eno-state-zx --no-default-features</code></pre>
+
+        <h2 class="section-title">Targets</h2>
+        <table class="study-table">
+          <thead>
+            <tr><th scope="col">Target</th><th scope="col">Format</th><th scope="col">Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>VST3 / CLAP</td><td>Native plugin</td><td>Reaper, Logic, Ableton, Bitwig</td></tr>
+            <tr><td>openDAW WASM</td><td>18KB device</td><td>openDAW Studio</td></tr>
+            <tr><td>CLI</td><td>WAV render</td><td><code>cargo run -- --demo</code></td></tr>
+            <tr><td>Library</td><td>crates.io</td><td><code>cargo add eno-state-zx</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2 class="section-title">How it works</h2>
+        <p>
+          The ZX Spectrum has no sound chip. The CPU toggles a single speaker bit
+          in a tight loop — the pitch IS the code. Each engine simulates the exact
+          Z80 integer countdown algorithm in Rust: accumulate T-states, decrement
+          the period counter, toggle on zero. Output: &minus;1.0 or +1.0.
+        </p>
+        <p style="margin-top: 0.75rem;">
+          All timing uses integer arithmetic — no floats in the DSP path. Same
+          tone tables, same sound as the real hardware.
+        </p>
+
+        <div class="stat" style="margin-top: 1.5rem;">
+          42 engine tests &middot; 8 plugin tests &middot; 11 device tests
+          &middot; pluginval validated (strictness 5)
+        </div>
+
+        <h2 class="section-title">Part of Eno State</h2>
+        <p>
+          First in a series of synth plugins faithfully emulating classic chip
+          sound generation. Each chip gets its own engine library under the
+          Eno State brand.
+        </p>
+
+        <div class="link-row" style="margin-top: 1.5rem;">
+          <a
+            href="https://crates.io/crates/eno-state-zx"
+            class="link-secondary"
+            target="_blank"
+            rel="noopener"
+            >crates.io</a
+          >
+          <a
+            href="https://docs.rs/eno-state-zx"
+            class="link-secondary"
+            target="_blank"
+            rel="noopener"
+            >docs.rs</a
+          >
+          <a
+            href="https://github.com/benwaar/music/tree/main/beepers"
+            class="link-secondary"
+            target="_blank"
+            rel="noopener"
+            >Source</a
+          >
+          <a
+            href="https://github.com/benwaar/music/tree/main/beepers/explainers"
+            class="link-secondary"
+            target="_blank"
+            rel="noopener"
+            >Explainers</a
+          >
+          <a href="../" class="link-secondary">&larr; All projects</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="https://linktr.ee/enostate" target="_blank" rel="noopener" title="Eno State — songs, sounds and synths"
+        >Eno State</a
+      >
+      &middot;
+      <a href="../" title="All projects">Music &amp; Games AI Labs</a>
+      <br />
+      Source code is MIT licensed. Eno State &copy; 2026 David Benoy.
+    </footer>
+  </body>
+</html>

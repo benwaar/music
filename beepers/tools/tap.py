@@ -7,6 +7,7 @@ Header block (flag=0x00): type (1) + 10-char filename + data_len (2) + param1 (2
 Data block (flag=0xFF): raw bytes.
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -62,8 +63,8 @@ def _basic_line(line_num: int, body: bytes) -> bytes:
     )
 
 
-def _make_basic_loader(start_addr: int) -> bytes:
-    """Build tokenised BASIC: 10 CLEAR <addr-1>: LOAD ""CODE: RANDOMIZE USR <addr>"""
+def _make_basic_loader(start_addr: int, load_screen: bool = False) -> bytes:
+    """Build BASIC loader, optionally displaying a SCREEN$ block before CODE."""
     clear_val = start_addr - 1
     clear_str = str(clear_val).encode("ascii")
     addr_str = str(start_addr).encode("ascii")
@@ -71,6 +72,8 @@ def _make_basic_loader(start_addr: int) -> bytes:
     body = bytearray()
     body += bytes([0xFD])
     body += clear_str + bytes([0x0E]) + _int5(clear_val)
+    if load_screen:
+        body += bytes([0x3A, 0xEF, 0x22, 0x22, 0x20, 0xAA])
     body += bytes([0x3A, 0xEF, 0x22, 0x22, 0xAF])
     body += bytes([0x3A, 0xF9, 0xC0])
     body += addr_str + bytes([0x0E]) + _int5(start_addr)
@@ -83,21 +86,41 @@ def write_tap(
     tap_path: str,
     name: str = "beeper",
     start_addr: int = 0x8000,
+    screen_path: str | None = None,
 ) -> None:
-    """Write a full Spectrum TAP: BASIC auto-loader + CODE block."""
+    """Write a Spectrum TAP, optionally with a loading screen before CODE."""
     binary_data = Path(binary_path).read_bytes()
-    basic = _make_basic_loader(start_addr)
+    screen_data = Path(screen_path).read_bytes() if screen_path else None
+    if screen_data is not None and len(screen_data) != 6912:
+        raise ValueError(f"{screen_path}: SCREEN$ data must be exactly 6912 bytes")
+    basic = _make_basic_loader(start_addr, load_screen=screen_data is not None)
 
     tap = bytearray()
     tap += _make_header_block(0, name, len(basic), 10, len(basic))
     tap += _make_data_block(basic)
+    if screen_data is not None:
+        tap += _make_header_block(3, name, len(screen_data), 0x4000, 0)
+        tap += _make_data_block(screen_data)
     tap += _make_header_block(3, name, len(binary_data), start_addr, 0x8000)
     tap += _make_data_block(binary_data)
     Path(tap_path).write_bytes(bytes(tap))
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 3:
-        print("usage: tap.py <input.bin> <output.tap>", file=sys.stderr)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", help="machine-code binary")
+    parser.add_argument("output", help="output TAP file")
+    parser.add_argument("--name", default="beeper", help="TAP filename (default: beeper)")
+    parser.add_argument(
+        "--start-addr",
+        type=lambda value: int(value, 0),
+        default=0x8000,
+        help="machine-code load address (default: 0x8000)",
+    )
+    parser.add_argument("--screen", help="optional 6912-byte SCREEN$ file loaded before CODE")
+    args = parser.parse_args()
+    try:
+        write_tap(args.input, args.output, args.name, args.start_addr, args.screen)
+    except (OSError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
         sys.exit(1)
-    write_tap(sys.argv[1], sys.argv[2])

@@ -4,7 +4,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-LOCAL_PASMO="../_tools/pasmo/pasmo"
+LOCAL_PASMO="../../../_tools/pasmo/pasmo"
 if [ -x "$LOCAL_PASMO" ]; then
   PASMO="$LOCAL_PASMO"
 elif command -v pasmo &>/dev/null; then

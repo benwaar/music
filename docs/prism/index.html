@@ -97,7 +97,12 @@
       </div>
 
       <div class="demo-area">
-        <canvas id="rothko" width="400" height="560"></canvas>
+        <div style="position:relative;width:400px;height:560px;">
+          <canvas id="rothko" width="400" height="560"></canvas>
+          <div id="canvas-placeholder" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;color:#555;font-size:0.85rem;line-height:1.5;pointer-events:none;">
+            Select a melody and a Rothko style colour field<br>painting will be generated from<br>its latent space.
+          </div>
+        </div>
 
         <div class="sidebar">
           <div class="card">
@@ -207,6 +212,7 @@
         const t1 = performance.now();
 
         const visual = contrastStretch(raw);
+        document.getElementById('canvas-placeholder').style.display = 'none';
         renderRothko(canvas, visual[0], visual[1], visual[2], visual[3], visual[4]);
         updateParams(visual);
         updateInfo(melody);

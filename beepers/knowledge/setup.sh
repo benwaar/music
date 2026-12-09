@@ -28,15 +28,15 @@ bash knowledge/scripts/fetch_all.sh
 
 # 3. Normalise into chunks
 echo "Normalising chunks..."
-python knowledge/scripts/normalise.py
+python ../../agenticai/knowledge-scripts/normalise.py
 
 # 4. Build FAISS index (optional — needs sentence-transformers + faiss-cpu)
 echo "Building FAISS index..."
-python knowledge/scripts/embed.py
+python ../../agenticai/knowledge-scripts/embed.py
 
 # 5. Export ONNX model + vectors for MCP semantic search
 echo "Exporting ONNX model..."
-python knowledge/scripts/export_onnx.py
+python ../../agenticai/knowledge-scripts/export_onnx.py
 
 # 6. Build human-readable kb/
 echo "Building kb/..."
@@ -47,7 +47,7 @@ echo ""
 echo "Building MCP server (Rust)..."
 echo "  Note: first build is slow (~2-3 min) due to ONNX runtime + tokenizer crates."
 echo "  Subsequent builds are incremental and fast."
-(cd knowledge-mcp && cargo build --release 2>&1)
+(cd ../../agenticai/knowledge-mcp && cargo build --release 2>&1)
 
 echo ""
 echo "=== Done ==="

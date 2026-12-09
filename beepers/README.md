@@ -8,12 +8,12 @@ Same algorithms, same tone tables, same sound — the integer T-state simulation
 
 ## Engines
 
-| # | Engine | What it does | Status |
-|---|--------|-------------|--------|
-| 1 | Tone | 1ch + 2ch interleave, detuned unison | done (Z80 + Rust + plugin) |
-| 2 | Pulse Width | Duty cycle, fake volume, timbre control | in progress |
-| 3 | Noise & SFX | PRNG percussion, pitch sweeps | planned |
-| 4 | Synthesis | Envelopes, vibrato, accent | planned |
+| # | Engine | What it does |
+|---|--------|-------------|
+| 1 | Tone | 1ch + 2ch interleave, detuned unison |
+| 2 | Pulse Width | Duty cycle, fake volume, timbre control |
+| 3 | Noise & SFX | PRNG percussion, pitch sweeps |
+| 4 | Synthesis | Envelopes, vibrato, accent, tone+noise mix |
 
 ## Install
 
@@ -21,6 +21,12 @@ As a Rust library:
 
 ```bash
 cargo add eno-state-zx
+```
+
+For `no_std` (WASM / embedded):
+
+```bash
+cargo add eno-state-zx --no-default-features
 ```
 
 ## Quick start
@@ -33,11 +39,11 @@ source .venv/bin/activate     # activate Python env
 cd zx && ./play.sh 1.1       # build + play in Fuse emulator
 
 # Rust CLI
-cd vsti && cargo test         # 14 tests
+cd eno-state && cargo test    # 42 tests
 cargo run -- --demo           # render D major scale to WAV
 
 # VST3/CLAP plugin
-cargo xtask bundle eno-state-zx-plugin
+cd eno-state && cargo xtask bundle eno-state-zx-plugin
 # → target/bundled/eno-state-zx-plugin.vst3
 # → target/bundled/eno-state-zx-plugin.clap
 
@@ -47,9 +53,9 @@ cargo xtask bundle eno-state-zx-plugin
 
 ## Architecture
 
-Two Rust crates in a workspace:
+Two Rust crates in the `eno-state/` workspace:
 
-- **`eno-state-zx`** — publishable library on [crates.io](https://crates.io/crates/eno-state-zx). DSP engines only, no plugin dependencies.
+- **`eno-state-zx`** — publishable library on [crates.io](https://crates.io/crates/eno-state-zx). DSP engines only, `no_std`-compatible. The `alloc` feature gates bulk-render functions that use `Vec`.
 - **`eno-state-zx-plugin`** — local plugin wrapper. Depends on the library + nih-plug. Builds VST3/CLAP bundles. Not published.
 
 Each engine is a standalone module. The plugin composes them.
@@ -65,8 +71,8 @@ The Z80 exercises in `zx/` build each engine step by step — from a bare speake
 
 ## Knowledge corpus
 
-The `knowledge-mcp/` directory contains an MCP server for searching Z80/Spectrum reference material (instructions, ROM routines, beeper engine techniques). See [knowledge-mcp/README.md](knowledge-mcp/README.md).
+The `knowledge/` directory contains a searchable corpus of Z80/Spectrum reference material (instructions, ROM routines, beeper engine techniques). Run `knowledge/setup.sh` to fetch sources, normalise chunks, and build the FAISS index. The MCP server for Claude sessions lives in the shared `agenticai/knowledge-mcp/` repo.
 
 ## Part of Eno State
 
-Eno State ZX is the first in a series of synth plugins faithfully emulating classic chip sound generation.
+Eno State ZX is the first in a series of synth plugins faithfully emulating classic chip sound generation. Each chip gets its own engine library; the **Eno State** brand ties them together.

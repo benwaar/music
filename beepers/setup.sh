@@ -41,14 +41,16 @@ fi
 step "TAP target — Z80 assembly tools"
 
 # pasmo (Z80 assembler)
-if [ -x "_tools/pasmo/pasmo" ]; then
-  ok "pasmo (local)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_TOOLS="$(cd "$SCRIPT_DIR/../.." && pwd)/_tools"
+if [ -x "$REPO_TOOLS/pasmo/pasmo" ]; then
+  ok "pasmo (repo _tools)"
 elif command -v pasmo &>/dev/null; then
   ok "pasmo $(pasmo --version 2>&1 | head -1 || echo '')"
 else
-  if [ -f "_tools/pasmo/configure" ]; then
+  if [ -f "$REPO_TOOLS/pasmo/configure" ]; then
     inst "pasmo (building from source)"
-    (cd _tools/pasmo && ./configure && make) >/dev/null 2>&1
+    (cd "$REPO_TOOLS/pasmo" && ./configure && make) >/dev/null 2>&1
     ok "pasmo (built)"
   elif command -v brew &>/dev/null; then
     inst "pasmo"
@@ -153,13 +155,13 @@ fi
 
 step "Optional — knowledge-corpus MCP"
 
-if [ -x "knowledge-mcp/target/release/knowledge-mcp" ]; then
-  ok "knowledge-mcp binary (local)"
+if [ -x "../../agenticai/knowledge-mcp/target/release/knowledge-mcp" ]; then
+  ok "knowledge-mcp binary (agenticai)"
   echo -e "  ${DIM}MCP available — restart Claude Code to activate${RESET}"
 else
-  if command -v cargo &>/dev/null && [ -f "knowledge-mcp/Cargo.toml" ]; then
+  if command -v cargo &>/dev/null && [ -f "../../agenticai/knowledge-mcp/Cargo.toml" ]; then
     inst "knowledge-mcp (building — may take a minute)"
-    (cd knowledge-mcp && cargo build --release) >/dev/null 2>&1
+    (cd ../../agenticai/knowledge-mcp && cargo build --release) >/dev/null 2>&1
     ok "knowledge-mcp (built)"
   else
     warn "knowledge-mcp not found (only needed for Claude sessions, not builds)"
@@ -179,7 +181,7 @@ else
   echo -e "  ${DIM}Activate: source .venv/bin/activate${RESET}"
   echo -e "  ${DIM}Build:    cd zx && ./build-tap.sh 1.1${RESET}"
   echo -e "  ${DIM}Play:     cd zx && ./play.sh 1.1${RESET}"
-  echo -e "  ${DIM}VSTi:     cd vsti && cargo xtask bundle eno-state-zx --features plugin${RESET}"
+  echo -e "  ${DIM}VSTi:     cd eno-state && cargo xtask bundle eno-state-zx --features plugin${RESET}"
   echo -e "  ${DIM}Test:     ./tools/test_plugin.py${RESET}"
   echo ""
 fi

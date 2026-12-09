@@ -1,0 +1,36 @@
+[workspace]
+members = [".", "plugin", "xtask"]
+resolver = "2"
+
+[package]
+name = "eno-state-zx"
+version = "1.0.0"
+edition = "2021"
+description = "Eno State: Beepers — 1-bit ZX Spectrum beeper synth engines"
+license = "MIT"
+repository = "https://github.com/benwaar/music"
+homepage = "https://benwaar.github.io/music/eno-state"
+keywords = ["audio", "synth", "beeper", "zx-spectrum", "chiptune"]
+categories = ["multimedia::audio"]
+exclude = ["plugin/", "opendaw/", "xtask/", "src/reference/", "*.wav", "vsti-opendaw.md"]
+
+[lib]
+name = "eno_state_zx"
+
+[[bin]]
+name = "eno-state-zx"
+path = "src/main.rs"
+
+[dependencies]
+hound = { version = "3", optional = true }
+
+[features]
+default = ["std", "wav"]
+std = ["alloc"]
+alloc = []
+wav = ["hound", "std"]
+
+[profile.release]
+opt-level = 2
+lto = true
+strip = true

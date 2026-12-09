@@ -7,7 +7,7 @@ Used to verify the plugin works after each build.
 Usage:
     python3 -I tools/test_plugin.py [path-to-vst3]
 
-Default path: vsti/target/bundled/eno-state-zx.vst3
+Default path: eno-state/target/bundled/eno-state-zx.vst3
 Requires: pip install pedalboard numpy
 """
 
@@ -28,7 +28,7 @@ NOTE_DURATION = 0.4
 GAP_DURATION = 0.05
 D_MAJOR = [62, 64, 66, 67, 69, 71, 73, 74]
 
-DEFAULT_VST3 = Path(__file__).resolve().parent.parent / "vsti" / "target" / "bundled" / "eno-state-zx-plugin.vst3"
+DEFAULT_VST3 = Path(__file__).resolve().parent.parent / "eno-state" / "target" / "bundled" / "eno-state-zx-plugin.vst3"
 
 
 def main():
@@ -36,7 +36,7 @@ def main():
 
     if not vst3_path.exists():
         print(f"error: {vst3_path} not found")
-        print("build with: cd vsti && cargo xtask bundle eno-state-zx --features plugin")
+        print("build with: cd eno-state && cargo xtask bundle eno-state-zx --features plugin")
         sys.exit(1)
 
     print(f"loading: {vst3_path}")
@@ -79,7 +79,7 @@ def main():
         print("WARNING: output is near-silent — plugin may not be responding to MIDI")
         sys.exit(1)
 
-    out_path = Path(__file__).resolve().parent.parent / "vsti" / "test_plugin_output.wav"
+    out_path = Path(__file__).resolve().parent.parent / "eno-state" / "test_plugin_output.wav"
     with AudioFile(str(out_path), "w", SAMPLE_RATE, num_channels=2) as f:
         f.write(output)
     print(f"wrote: {out_path}")

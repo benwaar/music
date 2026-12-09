@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 80" width="140" height="80">
+  <!-- Beepers logo — outline variant for dark backgrounds -->
+
+  <!-- Square wave — the beeper output -->
+  <polyline
+    points="10,55 10,25 25,25 25,55 40,55 40,25 55,25 55,55 70,55 70,25 85,25 85,55 100,55 100,25 115,25 115,55 130,55"
+    fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="3.5"
+    stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Fading trailing edge — the sound dying away -->
+  <polyline
+    points="100,55 100,25 115,25 115,55 130,55"
+    fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3.5"
+    stroke-linecap="square" stroke-linejoin="miter"/>
+
+  <!-- Toggle dot — the speaker flip moment -->
+  <circle cx="70" cy="25" r="4" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+
+  <!-- Baseline -->
+  <line x1="8" y1="68" x2="132" y2="68" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

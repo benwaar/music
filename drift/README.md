@@ -5,7 +5,7 @@ Start from pure noise — Gaussian or real-world — and iteratively denoise int
 
 Ddrift covers **generative modelling via diffusion** — a fundamentally different approach to generation than the sequence models, RL agents, and classifiers built elsewhere.
 
-### ML skills this teaches (not covered by other projects)
+### ML skills this covers (not covered by other projects)
 
 | Skill | What's new | Where it transfers |
 |-------|-----------|-------------------|

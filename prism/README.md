@@ -8,7 +8,7 @@ We train a Variational Autoencoder (VAE) on real melody data to learn a latent s
 
 See [explainers/prism-vision.md](explainers/prism-vision.md) for the full concept.
 
-## What we're learning
+## Concepts covered
 
 | Concept | What | Why it matters |
 |---------|------|----------------|

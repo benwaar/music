@@ -19,7 +19,7 @@ style: |
     color: rgba(255,255,255,0.7);
   }
   section.title-slide strong {
-    color: #60a5fa;
+    color: #f97316;
   }
   section.title-slide a {
     color: rgba(255,255,255,0.5);
@@ -28,7 +28,7 @@ style: |
   }
   section:not(.title-slide) h2 {
     color: #1a1a2e;
-    border-bottom: 2px solid #60a5fa;
+    border-bottom: 2px solid #f97316;
     padding-bottom: 0.2em;
   }
   em {
@@ -42,7 +42,7 @@ style: |
     color: #fff;
   }
   code {
-    background: #e8f0fe;
+    background: #fef3e8;
     font-size: 0.85em;
   }
 ---
@@ -62,7 +62,7 @@ The foundation layer — how sound works at the lowest level, and why it matters
 
 ## What this is
 
-A hands-on study of ZX Spectrum beeper engines. Five engines, built from scratch in Z80 assembly, each teaching a core synthesis concept.
+A hands-on study of ZX Spectrum beeper engines. Four engines, built from scratch in Z80 assembly, each teaching a core synthesis concept.
 
 No sound chip. No DAC (digital-to-analogue converter). One speaker bit. Toggle it fast enough and you get music.
 
@@ -72,7 +72,6 @@ No sound chip. No DAC (digital-to-analogue converter). One speaker bit. Toggle i
 | **Pulse width** | Asymmetric toggle | Timbre, fake volume from 1 bit |
 | **Noise & SFX** | Random toggle | Percussion, sweep, pitch bending |
 | **Synthesis** | Combine techniques | Envelopes, vibrato, accent, mixing |
-| **Digital audio** | Sample playback | PCM (pulse code modulation), PWM (pulse width modulation), output capture |
 
 ---
 
@@ -89,6 +88,30 @@ The pitch stays the same (same total cycle length). Only the *shape* changes —
 This is how a 1-bit speaker fakes volume and tonal variety. You can't change how loud the speaker is (it's either on or off), but you can change the proportion of on-vs-off within each cycle. A narrow pulse sounds quieter and thinner. A wide pulse sounds louder and fuller.
 
 Every sound chip uses duty cycles — the Spectrum beeper just makes the mechanism obvious because there's nothing else to hide behind.
+
+---
+
+## Noise & sweep — breaking regularity
+
+Engines 1 and 2 toggle the speaker at regular intervals — that gives you pitched tones. Engine 3 breaks the regularity to make percussion and effects.
+
+**Noise drum** — a PRNG (pseudo-random number generator) drives the speaker. Random toggling = broadband noise = percussion. The "el cheapo" PRNG by Shiru (`ADD HL, DE; RLC H`) is fast, small, and sounds convincingly noisy. A pitch delay between toggles controls timbre: short delay = hi-hat hiss (1ms), medium = snare crack (2.6ms), long = kick thud (9ms).
+
+**Sweep SFX** — same toggle loop as Engine 1, but `DEC C` shrinks the period each cycle. Shrinking period = rising pitch = laser (148ms). `INC C` instead = falling pitch = explosion (253ms). The starting period controls range; the decrement rate controls speed.
+
+A pattern table drives the sequence: each 3-byte entry selects noise or sweep with its parameters. The combined demo plays hi-hat → snare → kick × 2, then a laser, then an explosion — all from one engine.
+
+---
+
+## Synthesis — shaping sound over time
+
+Engines 1–3 produce raw waveforms. Engine 4 shapes them — the same inner loop, but what happens between outer steps changes.
+
+**Envelope decay** — `INC E` after every 256 half-cycles. Period grows, pitch drops. A plucked string or bell character. 15 steps takes a note from 721 Hz down to 634 Hz — an audible arc.
+
+**Vibrato** — alternating `ADD`/`SUB` on the period every N steps. The pitch wobbles around a centre. Speed controls how fast (steps per direction flip), depth controls how far (period units per step). `PUSH AF / POP AF` preserves the speaker state across the LFO math.
+
+**Accent** — two toggle masks: `XOR 0x18` drives EAR+MIC (loud), `XOR 0x10` drives EAR only (quiet). Same frequency, different amplitude. A D major scale with alternating loud/quiet gives natural rhythmic emphasis — from one speaker bit.
 
 ---
 
@@ -130,18 +153,18 @@ The same beeper engines, ported to Rust with faithful integer T-state simulation
 
 - Same algorithm, same tone tables, same frequencies — proven with spectrogram comparison
 - No floats in the timing path — toggles at exact same T-state as the Z80
-- Current: 1-channel tone engine complete, D major scale sounds identical
+- Current: 1ch/2ch tone, duty-cycle timbre shaping, noise drum, sweep SFX
 - Future: VST3/CLAP (audio plugin formats) via nih-plug, WASM (WebAssembly — runs in the browser at near-native speed) for openDAW
-- Long-term: a collection of faithful chip VSTis (AY-3-8912, SID, Game Boy, NES, OPL, Amiga)
 
 ---
 
 ## Status
 
-- Engine 1 exercises 1.1–1.10 complete (1-channel tone engine)
-- Rust port complete with integer T-state simulation
-- Spectrogram comparison proves engines match (see `docs/compare/spectrogram.png`)
-- Next: 2-channel interleave (exercises 1.11–1.15), then Engine 2 (pulse width)
+- Engine 1 complete — 1ch tone, 2ch interleave (Blue Danube), Rust port with integer T-state simulation
+- Engine 2 complete — 1ch duty-cycle engine, timbre shaping (bass 65%, waltz accent 58%, neutral 50%), Rust port matched within 3ms
+- Engine 3 complete — noise drum (PRNG burst, 0ms gap drift vs Z80) + sweep SFX (rising/falling pitch, 0.73ms max drift), Rust ports match
+- Engine 4 complete — envelope decay (721→634 Hz arc), vibrato (232 Hz wobble), accent (loud/quiet D major scale), Rust ports match
+- Spectrogram comparisons prove Z80 and Rust match for all completed engines
 
 Learning docs, concept maps, and a `/learn` skill drive the exercises — each step introduces new Z80 concepts alongside the audio work.
 

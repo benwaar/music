@@ -40,6 +40,12 @@ The BASIC loader does three things on one line:
 
 `./play.sh 1.1` builds and opens the TAP in the Fuse ZX Spectrum emulator (`brew install --cask fredm-fuse`).
 
+**Fuse setup:** enable auto-load so TAP files run immediately instead of showing the BASIC prompt:
+
+```bash
+defaults write net.sourceforge.fuse-for-macosx.Fuse autoload -bool true
+```
+
 ### Usage
 
 ```bash

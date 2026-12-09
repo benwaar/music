@@ -1,0 +1,15 @@
+[package]
+name = "device-eno-state"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "lib"]
+
+[dependencies]
+abi = { path = "../../../../_tools/openDAW/crates/abi" }
+dsp = { path = "../../../../_tools/openDAW/crates/dsp" }
+math = { path = "../../../../_tools/openDAW/crates/math" }
+libm = "0.2"
+eno-state-zx = { path = "..", default-features = false }
