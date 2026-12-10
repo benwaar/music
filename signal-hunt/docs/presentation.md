@@ -2,9 +2,19 @@
 marp: true
 theme: default
 paginate: true
+footer: github.com/benwaar/music — signal-hunt
 style: |
   section {
     font-family: 'Segoe UI', system-ui, sans-serif;
+    word-wrap: break-word;
+  }
+  section p, section li {
+    font-size: 0.88em;
+    line-height: 1.45;
+  }
+  footer {
+    font-size: 0.45em;
+    opacity: 0.4;
   }
   section.title-slide {
     background: #1a1a2e;

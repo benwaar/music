@@ -48,6 +48,18 @@
   transform: translateX(-50%);
 }
 
+.logo-outline {
+  opacity: 0.8;
+  filter: invert(1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .logo-outline {
+    opacity: 0.6;
+    filter: none;
+  }
+}
+
 body {
   font-family: 'Lexend', sans-serif;
   background-color: var(--bg-secondary);

@@ -4,41 +4,63 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Signal Hunt — Live Note Classifier</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
   <style>
+    :root {
+      --sh-bg: #f5f5f5; --sh-bg-card: #e8e8e8; --sh-bg-bar: #ddd;
+      --sh-text: #222; --sh-text-heading: #111; --sh-text-muted: #666;
+      --sh-accent: #2563eb; --sh-accent-hover: #1d4ed8;
+      --sh-btn-bg: #e8e8e8; --sh-status-live: #16a34a; --sh-status-error: #dc2626;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --sh-bg: #0d0d0d; --sh-bg-card: #111; --sh-bg-bar: #1a1a1a;
+        --sh-text: #ccc; --sh-text-heading: #fff; --sh-text-muted: #666;
+        --sh-accent: #8af; --sh-accent-hover: #0d0d0d;
+        --sh-btn-bg: #1a1a2e; --sh-status-live: #4f4; --sh-status-error: #f44;
+      }
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: monospace; background: #0d0d0d; color: #ccc; padding: 2rem; }
-    h1 { color: #fff; margin-bottom: 0.25rem; }
-    .subtitle { color: #666; font-size: 0.85rem; margin-bottom: 1.5rem; }
+    body { font-family: monospace; background: var(--sh-bg); color: var(--sh-text); padding: 2rem; }
+    h1 { color: var(--sh-text-heading); margin-bottom: 0.25rem; }
+    .subtitle { color: var(--sh-text-muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
     .controls { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
     button {
-      background: #1a1a2e; color: #8af; border: 1px solid #8af;
+      background: var(--sh-btn-bg); color: var(--sh-accent); border: 1px solid var(--sh-accent);
       padding: 0.5rem 1.2rem; cursor: pointer; font-family: monospace;
       font-size: 0.9rem; border-radius: 2px;
     }
-    button:hover { background: #8af; color: #0d0d0d; }
+    button:hover { background: var(--sh-accent); color: var(--sh-accent-hover); }
     button:disabled { opacity: 0.4; cursor: not-allowed; }
-    .status { color: #666; font-size: 0.85rem; }
-    .status.live { color: #4f4; }
-    .status.error { color: #f44; }
+    .status { color: var(--sh-text-muted); font-size: 0.85rem; }
+    .status.live { color: var(--sh-status-live); }
+    .status.error { color: var(--sh-status-error); }
 
     .display { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem; }
-    .card { background: #111; border: 1px solid #222; padding: 1rem; }
-    .card-label { color: #666; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
-    .card-value { font-size: 2rem; color: #fff; font-weight: bold; }
-    .card-sub { color: #666; font-size: 0.75rem; margin-top: 0.25rem; }
+    .card { background: var(--sh-bg-card); border: 1px solid rgba(128,128,128,0.2); padding: 1rem; }
+    .card-label { color: var(--sh-text-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+    .card-value { font-size: 2rem; color: var(--sh-text-heading); font-weight: bold; }
+    .card-sub { color: var(--sh-text-muted); font-size: 0.75rem; margin-top: 0.25rem; }
 
     .bars { display: flex; flex-direction: column; gap: 3px; margin-bottom: 1.5rem; }
     .bar-row { display: flex; align-items: center; gap: 0.5rem; }
-    .bar-label { width: 3rem; text-align: right; font-size: 0.7rem; color: #666; flex-shrink: 0; }
-    .bar-outer { flex: 1; height: 16px; background: #1a1a1a; position: relative; }
-    .bar-inner { height: 100%; background: #8af; transition: width 0.08s; }
-    .bar-pct { width: 3rem; font-size: 0.7rem; color: #666; }
+    .bar-label { width: 3rem; text-align: right; font-size: 0.7rem; color: var(--sh-text-muted); flex-shrink: 0; }
+    .bar-outer { flex: 1; height: 16px; background: var(--sh-bg-bar); position: relative; }
+    .bar-inner { height: 100%; background: var(--sh-accent); transition: width 0.08s; }
+    .bar-pct { width: 3rem; font-size: 0.7rem; color: var(--sh-text-muted); }
 
-    .timing { color: #666; font-size: 0.8rem; margin-top: 1rem; }
-    .timing span { color: #8af; }
+    .timing { color: var(--sh-text-muted); font-size: 0.8rem; margin-top: 1rem; }
+    .timing span { color: var(--sh-accent); }
 
-    .note { color: #555; font-size: 0.8rem; margin-top: 1rem; line-height: 1.5; }
+    .note { color: var(--sh-text-muted); font-size: 0.8rem; margin-top: 1rem; line-height: 1.5; }
+
+    .logo-outline { opacity: 0.8; filter: invert(1); }
+    @media (prefers-color-scheme: dark) {
+      .logo-outline { opacity: 0.6; filter: none; }
+    }
 
     @media (max-width: 600px) {
       body { padding: 1rem; }
@@ -58,7 +80,7 @@
 </head>
 <body>
 
-<img src="logo-outline.svg" alt="" width="140" height="80" style="opacity:0.6;margin-bottom:8px">
+<img src="logo-outline.svg" alt="" width="140" height="80" class="logo-outline" style="margin-bottom:8px">
 <h1>Signal Hunt — Live Note Classifier</h1>
 <p class="subtitle">Mic → Mel spectrogram → CNN (onnxruntime-web) → note label. Target: &lt;20 ms end-to-end.</p>
 
@@ -88,7 +110,11 @@
 
 <div class="note">
   Model: 12-class piano note classifier (A4–Gb4), trained via transfer learning from a voice classifier.<br>
-  Pipeline: 22050 Hz mono → 2048-point STFT → 128-band Slaney Mel → log-dB+top_db clamp → normalize → CNN → softmax.
+  Pipeline: 22050 Hz mono → 2048-point STFT → 128-band Slaney Mel → log-dB+top_db clamp → normalize → CNN → softmax.<br>
+  <a href="../">Home</a> &middot;
+  <a href="https://github.com/benwaar/music/tree/main/signal-hunt" target="_blank" rel="noopener">Source</a> &middot;
+  <a href="https://github.com/benwaar/music/tree/main/signal-hunt/explainers" target="_blank" rel="noopener">Explainers</a> &middot;
+  <a href="../presentations/signal-hunt.pdf">Presentation</a>
 </div>
 
 <script type="module">
