@@ -159,9 +159,11 @@
             .piano-start { padding: 32px 20px; }
             .piano-start-title { font-size: 1.1rem; }
             .engines-table th:nth-child(3),
-            .engines-table td:nth-child(3) { display: table-cell; }
+            .engines-table td:nth-child(3) { display: none; }
             .engines-table th:nth-child(4),
-            .engines-table td:nth-child(4) { display: none; }
+            .engines-table td:nth-child(4) { display: table-cell; }
+            .engines-table th:nth-child(5),
+            .engines-table td:nth-child(5) { display: none; }
           }
         </style>
       </section>
@@ -198,13 +200,13 @@
         <h2 class="section-title">Engines</h2>
         <table class="study-table engines-table">
           <thead>
-            <tr><th scope="col">#</th><th scope="col">Engine</th><th scope="col">Player</th><th scope="col">Concept</th></tr>
+            <tr><th scope="col">#</th><th scope="col">Engine</th><th scope="col">Module</th><th scope="col">Player</th><th scope="col">Concept</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>Oscillator</td><td>Tone</td><td>Period countdown, 2-channel interleave</td></tr>
-            <tr><td>2</td><td>Pulse width</td><td>Duty</td><td>Asymmetric hi/lo periods for timbre control</td></tr>
-            <tr><td>3</td><td>Noise &amp; SFX</td><td>Noise</td><td>PRNG percussion, pitch sweeps</td></tr>
-            <tr><td>4</td><td>Synthesis</td><td>Vibrato</td><td>Envelopes, vibrato, accent, tone+noise mix</td></tr>
+            <tr><td>1</td><td>Oscillator</td><td>tone_1ch, tone_2ch</td><td>Tone</td><td>Period countdown, 2-channel interleave</td></tr>
+            <tr><td>2</td><td>Pulse width</td><td>tone_duty</td><td>Duty</td><td>Asymmetric hi/lo periods for timbre control</td></tr>
+            <tr><td>3</td><td>Noise &amp; SFX</td><td>noise</td><td>Noise</td><td>PRNG percussion, pitch sweeps</td></tr>
+            <tr><td>4</td><td>Synthesis</td><td>synthesis</td><td>Vibrato</td><td>Envelopes, vibrato, accent, tone+noise mix</td></tr>
           </tbody>
         </table>
 
