@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eno State ZX — Web Piano</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #1a1a2e; color: #e0e0e0; font-family: 'Courier New', monospace;
+    display: flex; flex-direction: column; align-items: center;
+    min-height: 100vh; padding: 20px; user-select: none;
+  }
+  h1 { font-size: 1.4em; margin-bottom: 4px; color: #00ff88; letter-spacing: 2px; }
+  .subtitle { font-size: 0.75em; color: #666; margin-bottom: 12px; }
+  .about {
+    max-width: 480px; text-align: center; font-size: 0.75em; color: #777;
+    line-height: 1.6; margin-bottom: 20px;
+  }
+
+  /* Engine selector */
+  .engines { display: flex; gap: 8px; margin-bottom: 16px; }
+  .engines button {
+    background: #2a2a4a; border: 1px solid #444; color: #aaa;
+    padding: 8px 16px; cursor: pointer; font-family: inherit; font-size: 0.85em;
+    transition: all 0.15s;
+  }
+  .engines button:hover { border-color: #00ff88; color: #fff; }
+  .engines button.active { background: #00ff88; color: #1a1a2e; border-color: #00ff88; font-weight: bold; }
+
+  /* Params */
+  .params { display: flex; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }
+  .param { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .param.hidden { display: none; }
+  .param label { font-size: 0.7em; color: #888; }
+  .param input[type=range] {
+    -webkit-appearance: none; width: 120px; height: 4px; background: #333;
+    border-radius: 2px; outline: none;
+  }
+  .param input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; background: #00ff88;
+    border-radius: 50%; cursor: pointer;
+  }
+  .param .val { font-size: 0.7em; color: #00ff88; min-width: 30px; text-align: center; }
+
+  /* Piano */
+  .piano { position: relative; display: flex; margin: 20px 0; }
+  .key {
+    position: relative; cursor: pointer; transition: background 0.08s;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding-bottom: 8px; font-size: 0.6em; color: #999;
+  }
+  .key.white {
+    width: 44px; height: 160px; background: #e8e8e8; border: 1px solid #bbb;
+    border-radius: 0 0 4px 4px; z-index: 1;
+  }
+  .key.white:hover { background: #d0ffd0; }
+  .key.white.pressed { background: #00ff88; }
+  .key.black {
+    width: 28px; height: 100px; background: #333; border: 1px solid #111;
+    border-radius: 0 0 3px 3px; margin-left: -14px; margin-right: -14px; z-index: 2;
+    color: #666;
+  }
+  .key.black:hover { background: #555; }
+  .key.black.pressed { background: #009955; }
+
+  /* Status */
+  .status { margin-top: 16px; font-size: 0.7em; color: #555; }
+  .status.ready { color: #00ff88; }
+  .hint { margin-top: 8px; font-size: 0.65em; color: #444; max-width: 500px; text-align: center; line-height: 1.6; }
+
+  /* Start overlay */
+  #start-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    display: flex; align-items: center; justify-content: center; z-index: 100;
+  }
+  #start-overlay button {
+    background: #00ff88; color: #1a1a2e; border: none; padding: 20px 40px;
+    font-size: 1.2em; font-family: inherit; cursor: pointer; font-weight: bold;
+    letter-spacing: 1px;
+  }
+  #start-overlay button:hover { background: #33ffaa; }
+  #start-overlay.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div id="start-overlay">
+  <button id="start-btn">Click to Start Audio</button>
+</div>
+
+<h1>ENO STATE ZX</h1>
+<div class="subtitle">ZX Spectrum 1-bit beeper synth</div>
+
+<div class="about">
+  Faithful Rust port of ZX Spectrum beeper engines running as 5KB of WebAssembly.
+  Each engine uses integer T-state counting — the same algorithm the Z80 CPU ran
+  at 3.5 MHz. Notes don't sound identical each time because the speaker state
+  carries between triggers, just like the real hardware.
+</div>
+
+<div class="engines">
+  <button data-engine="0" class="active">Tone</button>
+  <button data-engine="1">Duty</button>
+  <button data-engine="2">Noise</button>
+  <button data-engine="3">Vibrato</button>
+</div>
+
+<div class="params">
+  <div class="param" id="p-duty">
+    <label>Duty %</label>
+    <input type="range" min="10" max="90" value="50" data-param="0">
+    <div class="val">50%</div>
+  </div>
+  <div class="param hidden" id="p-noise">
+    <label>Noise Pitch</label>
+    <input type="range" min="1" max="20" value="3" data-param="1">
+    <div class="val">3</div>
+  </div>
+  <div class="param hidden" id="p-depth">
+    <label>LFO Depth</label>
+    <input type="range" min="0" max="20" value="4" data-param="2">
+    <div class="val">4</div>
+  </div>
+  <div class="param hidden" id="p-speed">
+    <label>LFO Speed</label>
+    <input type="range" min="1" max="500" value="200" data-param="3">
+    <div class="val">200</div>
+  </div>
+</div>
+
+<div class="piano" id="piano"></div>
+
+<div class="status" id="status">loading...</div>
+<div class="hint">
+  Keyboard: Z S X D C V G B H N J M (lower) &nbsp; Q 2 W 3 E R 5 T 6 Y 7 U (upper)
+</div>
+
+<script>
+const NOTES = [
+  // C4 to B5 — 2 octaves from middle C, MIDI 60–83
+  // Tone/Duty: full range. Vibrato: D4+ (u8 period limit on the ZX engine).
+  { midi: 60, name: 'C4',  black: false },
+  { midi: 61, name: 'C#4', black: true },
+  { midi: 62, name: 'D4',  black: false },
+  { midi: 63, name: 'D#4', black: true },
+  { midi: 64, name: 'E4',  black: false },
+  { midi: 65, name: 'F4',  black: false },
+  { midi: 66, name: 'F#4', black: true },
+  { midi: 67, name: 'G4',  black: false },
+  { midi: 68, name: 'G#4', black: true },
+  { midi: 69, name: 'A4',  black: false },
+  { midi: 70, name: 'A#4', black: true },
+  { midi: 71, name: 'B4',  black: false },
+  { midi: 72, name: 'C5',  black: false },
+  { midi: 73, name: 'C#5', black: true },
+  { midi: 74, name: 'D5',  black: false },
+  { midi: 75, name: 'D#5', black: true },
+  { midi: 76, name: 'E5',  black: false },
+  { midi: 77, name: 'F5',  black: false },
+  { midi: 78, name: 'F#5', black: true },
+  { midi: 79, name: 'G5',  black: false },
+  { midi: 80, name: 'G#5', black: true },
+  { midi: 81, name: 'A5',  black: false },
+  { midi: 82, name: 'A#5', black: true },
+  { midi: 83, name: 'B5',  black: false },
+];
+
+// keyboard mapping: lower octave (C4) and upper octave (C5)
+const KEY_MAP = {
+  'z': 60, 's': 61, 'x': 62, 'd': 63, 'c': 64, 'v': 65,
+  'g': 66, 'b': 67, 'h': 68, 'n': 69, 'j': 70, 'm': 71,
+  'q': 72, '2': 73, 'w': 74, '3': 75, 'e': 76, 'r': 77,
+  '5': 78, 't': 79, '6': 80, 'y': 81, '7': 82, 'u': 83,
+};
+
+// param visibility per engine
+const PARAM_VIS = {
+  0: [],           // Tone: no params
+  1: ['p-duty'],   // Duty: duty %
+  2: ['p-noise'],  // Noise: pitch
+  3: ['p-depth', 'p-speed'], // Vibrato: LFO depth + speed
+};
+
+let audioCtx, workletNode;
+const activeVoices = new Map(); // midi -> voiceId
+const pressedKeys = new Set();
+
+// ---- Build piano keyboard ----
+const piano = document.getElementById('piano');
+NOTES.forEach(note => {
+  const el = document.createElement('div');
+  el.className = `key ${note.black ? 'black' : 'white'}`;
+  el.dataset.midi = note.midi;
+  if (!note.black) el.textContent = note.name;
+  piano.appendChild(el);
+});
+
+// ---- Engine selector ----
+document.querySelectorAll('.engines button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelector('.engines .active').classList.remove('active');
+    btn.classList.add('active');
+    const eng = parseInt(btn.dataset.engine);
+    if (workletNode) workletNode.port.postMessage({ type: 'setEngine', kind: eng });
+    // show/hide params
+    document.querySelectorAll('.param').forEach(p => p.classList.add('hidden'));
+    (PARAM_VIS[eng] || []).forEach(id => document.getElementById(id).classList.remove('hidden'));
+  });
+});
+
+// ---- Param sliders ----
+document.querySelectorAll('.param input[type=range]').forEach(slider => {
+  const valEl = slider.parentElement.querySelector('.val');
+  const paramId = parseInt(slider.dataset.param);
+  slider.addEventListener('input', () => {
+    const raw = parseFloat(slider.value);
+    const min = parseFloat(slider.min);
+    const max = parseFloat(slider.max);
+    const norm = (raw - min) / (max - min);
+    valEl.textContent = paramId === 0 ? raw + '%' : Math.round(raw);
+    if (workletNode) workletNode.port.postMessage({ type: 'setParam', id: paramId, value: norm });
+  });
+});
+
+// ---- Note on/off ----
+function noteOn(midi) {
+  if (activeVoices.has(midi)) return;
+  activeVoices.set(midi, null); // placeholder until worklet replies
+  if (workletNode) workletNode.port.postMessage({ type: 'noteOn', midi, velocity: 0.8 });
+  const el = piano.querySelector(`[data-midi="${midi}"]`);
+  if (el) el.classList.add('pressed');
+}
+
+function noteOff(midi) {
+  const voiceId = activeVoices.get(midi);
+  if (voiceId !== undefined) {
+    if (workletNode && voiceId !== null) {
+      workletNode.port.postMessage({ type: 'noteOff', voiceId });
+    }
+    activeVoices.delete(midi);
+  }
+  const el = piano.querySelector(`[data-midi="${midi}"]`);
+  if (el) el.classList.remove('pressed');
+}
+
+// ---- Mouse/touch events ----
+piano.addEventListener('pointerdown', e => {
+  const key = e.target.closest('.key');
+  if (!key) return;
+  key.setPointerCapture(e.pointerId);
+  noteOn(parseInt(key.dataset.midi));
+});
+piano.addEventListener('pointerup', e => {
+  const key = e.target.closest('.key');
+  if (!key) return;
+  noteOff(parseInt(key.dataset.midi));
+});
+piano.addEventListener('pointerleave', e => {
+  const key = e.target.closest('.key');
+  if (!key) return;
+  noteOff(parseInt(key.dataset.midi));
+});
+
+// ---- Keyboard events ----
+document.addEventListener('keydown', e => {
+  if (e.repeat) return;
+  const midi = KEY_MAP[e.key.toLowerCase()];
+  if (midi !== undefined) {
+    e.preventDefault();
+    pressedKeys.add(e.key.toLowerCase());
+    noteOn(midi);
+  }
+});
+document.addEventListener('keyup', e => {
+  const k = e.key.toLowerCase();
+  const midi = KEY_MAP[k];
+  if (midi !== undefined) {
+    pressedKeys.delete(k);
+    noteOff(midi);
+  }
+});
+
+// ---- Audio init ----
+const statusEl = document.getElementById('status');
+
+async function startAudio() {
+  document.getElementById('start-overlay').classList.add('hidden');
+  statusEl.textContent = 'initialising audio...';
+
+  audioCtx = new AudioContext({ sampleRate: 48000 });
+
+  // Load WASM
+  const wasmBytes = await fetch('web_piano.wasm').then(r => r.arrayBuffer());
+
+  // Register worklet from inline blob
+  const workletCode = `
+class BeeperProcessor extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.wasm = null;
+    this.outPtr = 0;
+    this.port.onmessage = (e) => this.handleMessage(e.data);
+  }
+
+  async handleMessage(msg) {
+    if (msg.type === 'init') {
+      const mod = await WebAssembly.compile(msg.wasmBytes);
+      const inst = await WebAssembly.instantiate(mod, { env: {} });
+      this.wasm = inst.exports;
+      this.wasm.init(sampleRate);
+      // allocate output buffer (128 floats = 512 bytes)
+      this.outPtr = this.wasm.alloc(128 * 4);
+      this.port.postMessage({ type: 'ready' });
+    } else if (msg.type === 'noteOn') {
+      if (!this.wasm) return;
+      const id = this.wasm.note_on(msg.midi, msg.velocity);
+      this.port.postMessage({ type: 'voiceId', midi: msg.midi, voiceId: id });
+    } else if (msg.type === 'noteOff') {
+      if (!this.wasm) return;
+      this.wasm.note_off(msg.voiceId);
+    } else if (msg.type === 'setEngine') {
+      if (!this.wasm) return;
+      this.wasm.set_engine(msg.kind);
+    } else if (msg.type === 'setParam') {
+      if (!this.wasm) return;
+      this.wasm.set_param(msg.id, msg.value);
+    }
+  }
+
+  process(inputs, outputs) {
+    if (!this.wasm || !this.outPtr) return true;
+    const out = outputs[0][0];
+    if (!out) return true;
+
+    this.wasm.render(this.outPtr, out.length);
+
+    const mem = new Float32Array(this.wasm.memory.buffer, this.outPtr, out.length);
+    out.set(mem);
+
+    // copy to right channel too
+    if (outputs[0][1]) outputs[0][1].set(mem);
+
+    return true;
+  }
+}
+
+registerProcessor('beeper-processor', BeeperProcessor);
+`;
+
+  const blob = new Blob([workletCode], { type: 'application/javascript' });
+  const url = URL.createObjectURL(blob);
+  await audioCtx.audioWorklet.addModule(url);
+  URL.revokeObjectURL(url);
+
+  workletNode = new AudioWorkletNode(audioCtx, 'beeper-processor', {
+    outputChannelCount: [2],
+  });
+  workletNode.connect(audioCtx.destination);
+
+  // Handle messages from worklet
+  workletNode.port.onmessage = (e) => {
+    const msg = e.data;
+    if (msg.type === 'ready') {
+      statusEl.textContent = 'ready — click keys or use keyboard';
+      statusEl.classList.add('ready');
+    } else if (msg.type === 'voiceId') {
+      if (activeVoices.has(msg.midi)) {
+        activeVoices.set(msg.midi, msg.voiceId);
+      }
+    }
+  };
+
+  // Send WASM bytes to worklet
+  workletNode.port.postMessage({ type: 'init', wasmBytes: wasmBytes });
+}
+
+document.getElementById('start-btn').addEventListener('click', startAudio);
+</script>
+</body>
+</html>

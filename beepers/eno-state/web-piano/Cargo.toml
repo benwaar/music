@@ -1,0 +1,17 @@
+[package]
+name = "web-piano"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+libm = "0.2"
+eno-state-zx = { path = "..", default-features = false }
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
