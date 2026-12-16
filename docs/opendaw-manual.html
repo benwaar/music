@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eno State ZX for openDAW: Manual | Music, Games & Art AI Labs</title>
+    <meta
+      name="description"
+      content="Manual for the Eno State ZX device in openDAW: ZX Spectrum beeper synth with four engines, two modes, ADSR, poly/mono and presets."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="container site-header">
+      <h1>Eno State ZX for openDAW</h1>
+      <p>Manual for the ZX Spectrum beeper synth device.</p>
+    </header>
+
+    <main id="main-content" class="manual">
+      <section class="container">
+        <h2>What it is</h2>
+        <p>
+          Eno State ZX is an instrument device for the openDAW web DAW (Digital Audio Workstation).
+          It recreates the 1-bit beeper of the ZX Spectrum. The sound engine is a small
+          WebAssembly module (about 18 KB) written in Rust.
+        </p>
+        <p>
+          Play it with a MIDI keyboard, the on-screen keys, or a note clip. All parameters can be automated.
+        </p>
+
+        <h2>Quick start</h2>
+        <ol>
+          <li>Add a new instrument track in openDAW.</li>
+          <li>Pick <strong>Eno State ZX</strong> from the instrument list.</li>
+          <li>Click a preset: <strong>Lead</strong>, <strong>Bass</strong> or <strong>Hat</strong>.</li>
+          <li>Play notes. Shape the sound with Engine, Mode and the envelope.</li>
+        </ol>
+
+        <h2>Panel layout</h2>
+        <p>Left to right: Presets, Engine, Mode, the engine's own controls, then Voicing, Pitch and Envelope.</p>
+        <p>
+          Controls that the current engine does not use are greyed out.
+          Hover any control for a short hint.
+        </p>
+
+        <h2>Presets</h2>
+        <table>
+          <tr><th>Preset</th><th>Sound</th><th>Settings</th></tr>
+          <tr><td>Lead</td><td>Narrow pulse, bright</td><td>Duty engine, In tune, duty 25%</td></tr>
+          <tr><td>Bass</td><td>Plain square, in tune</td><td>Tone engine, In tune</td></tr>
+          <tr><td>Hat</td><td>High noise, for hats</td><td>Noise engine, high noise pitch</td></tr>
+        </table>
+        <p>A preset sets Engine, Mode and the engine controls. Envelope, pitch and voicing are left alone.</p>
+
+        <h2>Engines</h2>
+        <table>
+          <tr><th>Engine</th><th>Sound</th><th>Own controls</th></tr>
+          <tr><td>Tone</td><td>Plain square wave</td><td>None</td></tr>
+          <tr><td>Duty</td><td>Square with adjustable pulse width. Changes the timbre.</td><td>Duty</td></tr>
+          <tr><td>Noise</td><td>Pitched noise. Good for hats and snares.</td><td>Noise Pitch</td></tr>
+          <tr><td>Vibrato</td><td>Square with an LFO (low frequency oscillator) pitch wobble</td><td>LFO Depth, LFO Speed</td></tr>
+        </table>
+
+        <h2>Mode</h2>
+        <table>
+          <tr><th>Mode</th><th>Behaviour</th></tr>
+          <tr>
+            <td>In tune (default)</td>
+            <td>Every note plays at its true pitch. Uses a float oscillator.</td>
+          </tr>
+          <tr>
+            <td>Z80 exact</td>
+            <td>
+              Plays as the real ZX Spectrum beeper does. The Z80 period counter is 8-bit,
+              so notes below about 284 Hz share one pitch. High notes still track.
+            </td>
+          </tr>
+        </table>
+        <p>Mode has no effect on the Noise engine.</p>
+
+        <h2>Parameters</h2>
+        <table>
+          <tr><th>Parameter</th><th>Range</th><th>Notes</th></tr>
+          <tr><td>Engine</td><td>Tone, Duty, Noise, Vibrato</td><td>Button selector</td></tr>
+          <tr><td>Mode</td><td>In tune, Z80 exact</td><td>Two-way switch</td></tr>
+          <tr><td>Duty</td><td>10% to 90%</td><td>Duty engine only</td></tr>
+          <tr><td>Noise Pitch</td><td>1 to 20</td><td>Noise engine only</td></tr>
+          <tr><td>LFO Depth</td><td>0 to 20</td><td>Vibrato engine only. Shown in cents in In tune mode.</td></tr>
+          <tr><td>LFO Speed</td><td>1 to 500</td><td>Vibrato engine only. Shown in Hz in In tune mode.</td></tr>
+          <tr><td>Octave</td><td>-2 to +2</td><td>Shifts all notes</td></tr>
+          <tr><td>Tune</td><td>-100 to +100 cents</td><td>Fine tuning</td></tr>
+          <tr><td>Attack</td><td>1 ms to 5 s</td><td>Default 3 ms</td></tr>
+          <tr><td>Decay</td><td>1 ms to 5 s</td><td>Default 100 ms</td></tr>
+          <tr><td>Sustain</td><td>0 to 100%</td><td>Default 100%</td></tr>
+          <tr><td>Release</td><td>1 ms to 5 s</td><td>Default 10 ms</td></tr>
+          <tr><td>Voicing</td><td>Poly, Mono</td><td>Poly: up to 64 voices</td></tr>
+          <tr><td>Glide</td><td>0 to 1 s</td><td>Mono only. Smooth in In tune mode only.</td></tr>
+        </table>
+
+        <h2>Voicing and glide</h2>
+        <ul>
+          <li><strong>Poly:</strong> every key gets its own voice, up to 64.</li>
+          <li><strong>Mono:</strong> one voice. Last key wins. Notes played legato glide between pitches.
+            Releasing a key returns to a note still held.</li>
+          <li>Glide time applies in Mono. Glide is smooth in In tune mode only; Z80 exact steps between periods.</li>
+        </ul>
+
+        <h2>Automation and saving</h2>
+        <ul>
+          <li>Engine, Mode and all other parameters can be automated and MIDI-learned.</li>
+          <li>All values are saved with the project and restored on reload.</li>
+        </ul>
+
+        <h2>Tips</h2>
+        <ul>
+          <li>For lead lines, try Duty at 25% and move Duty while a note holds.</li>
+          <li>For authentic chip bass, switch to Z80 exact and listen to the low notes collapse.</li>
+          <li>For hats, use Noise with a high Noise Pitch and a short Release.</li>
+          <li>Notes click without an envelope: keep Attack and Release above 1 ms.</li>
+        </ul>
+
+        <h2>Build it yourself</h2>
+        <p>
+          The device is not yet part of stock openDAW. It is added with an overlay and a patch.
+          See the
+          <a href="https://github.com/benwaar/music/tree/main/beepers" target="_blank" rel="noopener">beepers source</a>
+          for the patch folder, build scripts and smoke test.
+        </p>
+
+        <div class="link-row link-row--spaced">
+          <a href="eno-state/" class="link-secondary">Play in browser</a>
+          <a href="index.html" class="link-secondary">&larr; Back to site</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="https://linktr.ee/enostate" target="_blank" rel="noopener" title="Eno State — songs, sounds and synths"
+        >Eno State</a
+      >
+      &middot;
+      <a href="https://aerythen.com" target="_blank" rel="noopener" title="Aerythen — a Command Line Punk universe"
+        >Aerythen</a
+      >
+      <br />
+      Source code is MIT licensed. Aerythen, Eno State, lyrics, artwork and
+      branding &copy; 2026 David Benoy.
+    </footer>
+  </body>
+</html>

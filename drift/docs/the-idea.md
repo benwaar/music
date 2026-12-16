@@ -12,7 +12,7 @@ This raised a question: if machines see structure in images that humans can't, w
 
 ### Natural Noise — the art project
 
-The Natural Noise project (in `art-natural-noise/`) started from a simpler observation: real-world photographs have hidden structure. A photograph of foliage isn't random pixels — it has frequency patterns, colour distributions, spatial correlations. Pass it through a transfer function (sigmoid, posterize, wave), apply banding, and that hidden structure becomes visible as abstract art.
+The Natural Noise project (in the [art repo](https://github.com/benwaar/art/tree/main/natural-noise)) started from a simpler observation: real-world photographs have hidden structure. A photograph of foliage isn't random pixels — it has frequency patterns, colour distributions, spatial correlations. Pass it through a transfer function (sigmoid, posterize, wave), apply banding, and that hidden structure becomes visible as abstract art.
 
 The creative discovery was that the *transfer function* is the interesting parameter, not the image. The same photograph with steepness 4 produces something interesting; steepness 10 produces rubbish. The art is in the parameter space — the iteration loop of tweak, look, tweak again.
 

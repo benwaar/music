@@ -1,0 +1,206 @@
+diff --git a/crates/studio-boxes/src/registry.rs b/crates/studio-boxes/src/registry.rs
+index 9c923a0..4a4a661 100644
+--- a/crates/studio-boxes/src/registry.rs
++++ b/crates/studio-boxes/src/registry.rs
+@@ -116,6 +116,7 @@ pub fn registry() -> Registry {
+         ("ApparatDeviceBox".to_string(), Schema::from([(1u16, FieldType::Pointer), (2u16, FieldType::String), (3u16, FieldType::String), (4u16, FieldType::Boolean), (5u16, FieldType::Boolean), (10u16, FieldType::String), (11u16, FieldType::Hook), (12u16, FieldType::Hook), (13u16, FieldType::Hook), (14u16, FieldType::Hook), (15u16, FieldType::Hook)])),
+         ("CubedDeviceBox".to_string(), Schema::from([(1u16, FieldType::Pointer), (2u16, FieldType::String), (3u16, FieldType::String), (4u16, FieldType::Boolean), (5u16, FieldType::Boolean), (10u16, FieldType::Float32), (11u16, FieldType::Float32), (12u16, FieldType::Float32), (13u16, FieldType::Float32), (14u16, FieldType::Float32), (15u16, FieldType::Float32), (16u16, FieldType::Float32), (17u16, FieldType::Int32), (20u16, FieldType::Int32), (30u16, FieldType::Array {element: Box::new(FieldType::Object(Schema::from([(1u16, FieldType::Int32), (2u16, FieldType::Array {element: Box::new(FieldType::Int32), length: 64})]))), length: 16}), (40u16, FieldType::Pointer), (99u16, FieldType::Int32)])),
+         ("KorpusDeviceBox".to_string(), Schema::from([(1u16, FieldType::Pointer), (2u16, FieldType::String), (3u16, FieldType::String), (4u16, FieldType::Boolean), (5u16, FieldType::Boolean), (10u16, FieldType::Int32), (11u16, FieldType::Float32), (12u16, FieldType::Float32), (13u16, FieldType::Float32), (14u16, FieldType::Int32), (15u16, FieldType::Float32), (16u16, FieldType::Int32), (17u16, FieldType::Float32), (18u16, FieldType::Int32), (19u16, FieldType::Float32), (22u16, FieldType::Float32), (23u16, FieldType::Float32), (24u16, FieldType::Int32), (25u16, FieldType::Float32), (26u16, FieldType::Float32), (28u16, FieldType::Float32), (29u16, FieldType::Float32), (30u16, FieldType::Float32), (31u16, FieldType::Float32)])),
++        ("EnoStateDeviceBox".to_string(), Schema::from([(1u16, FieldType::Pointer), (2u16, FieldType::String), (3u16, FieldType::String), (4u16, FieldType::Boolean), (5u16, FieldType::Boolean), (10u16, FieldType::Int32), (11u16, FieldType::Float32), (12u16, FieldType::Float32), (13u16, FieldType::Float32), (14u16, FieldType::Float32), (15u16, FieldType::Int32), (16u16, FieldType::Int32), (17u16, FieldType::Float32), (18u16, FieldType::Float32), (19u16, FieldType::Float32), (20u16, FieldType::Float32), (21u16, FieldType::Float32), (22u16, FieldType::Int32), (23u16, FieldType::Float32)])),
+         ("NoopInstrumentBox".to_string(), Schema::from([(1u16, FieldType::Pointer), (2u16, FieldType::String), (3u16, FieldType::String), (4u16, FieldType::Boolean), (5u16, FieldType::Boolean)])),
+         ("InstrumentCompositeBox".to_string(), Schema::from([(1u16, FieldType::Pointer), (2u16, FieldType::String), (3u16, FieldType::String), (4u16, FieldType::Boolean), (5u16, FieldType::Boolean), (10u16, FieldType::Hook)])),
+         ("InstrumentCompositeCellBox".to_string(), Schema::from([(1u16, FieldType::Pointer), (2u16, FieldType::Hook), (3u16, FieldType::Hook), (4u16, FieldType::Hook), (5u16, FieldType::Int32), (7u16, FieldType::Boolean), (40u16, FieldType::Float32), (41u16, FieldType::Boolean), (42u16, FieldType::Boolean), (43u16, FieldType::Float32)])),
+diff --git a/packages/app/studio/src/boot.ts b/packages/app/studio/src/boot.ts
+index d5d08b6..358dc4e 100644
+--- a/packages/app/studio/src/boot.ts
++++ b/packages/app/studio/src/boot.ts
+@@ -48,6 +48,7 @@ import {Menu} from "@/ui/components/Menu"
+ import {TouchContextMenu} from "@/ui/TouchContextMenu"
+ import {WasmEngine} from "@opendaw/studio-core-wasm"
+ import {MasteringDeviceBoxType, MasteringDeviceUrl} from "@opendaw/studio-matchering/device-url"
++import {EnoStateDeviceBoxType, EnoStateDeviceUrl} from "./eno-state-device-url"
+ import {StorageFull} from "@/storage/StorageFull"
+ import {StorageUsage} from "@/storage/StorageUsage"
+ 
+@@ -108,7 +109,10 @@ export const boot = async ({workersUrl, workletsUrl, wasmProcessorUrl, wasmOffli
+         processorUrl: wasmProcessorUrl,
+         offlineWorkerUrl: wasmOfflineWorkerUrl,
+         wasmUrl: `${import.meta.env.BASE_URL}wasm-engine`,
+-        extraDevices: [{url: MasteringDeviceUrl, boxType: MasteringDeviceBoxType}]
++        extraDevices: [
++            {url: MasteringDeviceUrl, boxType: MasteringDeviceBoxType},
++            {url: EnoStateDeviceUrl, boxType: EnoStateDeviceBoxType}
++        ]
+     })
+     if (!await WasmEngine.ensureReady(context)) {
+         document.querySelector("#preloader")?.remove()
+diff --git a/packages/app/studio/src/ui/devices/DeviceEditorFactory.tsx b/packages/app/studio/src/ui/devices/DeviceEditorFactory.tsx
+index 6eb769f..192cc12 100644
+--- a/packages/app/studio/src/ui/devices/DeviceEditorFactory.tsx
++++ b/packages/app/studio/src/ui/devices/DeviceEditorFactory.tsx
+@@ -40,6 +40,7 @@ import {
+     UnknownAudioEffectDeviceBox,
+     UnknownMidiEffectDeviceBox,
+     NeonDeviceBox,
++    EnoStateDeviceBox,
+     TubularDeviceBox,
+     CubedDeviceBox,
+     KorpusDeviceBox,
+@@ -95,6 +96,7 @@ import {
+     UnknownAudioEffectDeviceBoxAdapter,
+     UnknownMidiEffectDeviceBoxAdapter,
+     NeonDeviceBoxAdapter,
++    EnoStateDeviceBoxAdapter,
+     TubularDeviceBoxAdapter,
+     CubedDeviceBoxAdapter,
+     KorpusDeviceBoxAdapter,
+@@ -123,6 +125,7 @@ import {TubularDeviceEditor} from "@/ui/devices/instruments/TubularDeviceEditor.
+ import {AudioBusEditor} from "@/ui/devices/AudioBusEditor.tsx"
+ import {ApparatDeviceEditor} from "./instruments/ApparatDeviceEditor"
+ import {NanoDeviceEditor} from "./instruments/NanoDeviceEditor"
++import {EnoStateDeviceEditor} from "./instruments/EnoStateDeviceEditor"
+ import {PlayfieldDeviceEditor} from "./instruments/PlayfieldDeviceEditor"
+ import {InstrumentCompositeDeviceEditor} from "./instruments/InstrumentCompositeDeviceEditor"
+ import {StereoToolDeviceEditor} from "./audio-effects/StereoToolDeviceEditor"
+@@ -245,6 +248,12 @@ export namespace DeviceEditorFactory {
+                                           adapter={service.project.boxAdapters.adapterFor(box, VaporisateurDeviceBoxAdapter)}
+                                           deviceHost={deviceHost}/>
+             ),
++            visitEnoStateDeviceBox: (box: EnoStateDeviceBox): JsxValue => (
++                <EnoStateDeviceEditor lifecycle={lifecycle}
++                                      service={service}
++                                      adapter={service.project.boxAdapters.adapterFor(box, EnoStateDeviceBoxAdapter)}
++                                      deviceHost={deviceHost}/>
++            ),
+             visitNeonDeviceBox: (box: NeonDeviceBox): JsxValue => (
+                 <NeonDeviceEditor lifecycle={lifecycle}
+                                      service={service}
+diff --git a/packages/studio/adapters/src/BoxAdapters.ts b/packages/studio/adapters/src/BoxAdapters.ts
+index 6e76c74..20b7227 100644
+--- a/packages/studio/adapters/src/BoxAdapters.ts
++++ b/packages/studio/adapters/src/BoxAdapters.ts
+@@ -50,6 +50,7 @@ import {
+     KeyEventBox,
+     ChordEventBox,
+     NeonDeviceBox,
++    EnoStateDeviceBox,
+     TubularDeviceBox,
+     MaximizerDeviceBox,
+     MasteringDeviceBox,
+@@ -155,6 +156,7 @@ import {ApparatDeviceBoxAdapter} from "./devices/instruments/ApparatDeviceBoxAda
+ import {CubedDeviceBoxAdapter} from "./devices/instruments/CubedDeviceBoxAdapter"
+ import {KorpusDeviceBoxAdapter} from "./devices/instruments/KorpusDeviceBoxAdapter"
+ import {NeonDeviceBoxAdapter} from "./devices/instruments/NeonDeviceBoxAdapter"
++import {EnoStateDeviceBoxAdapter} from "./devices/instruments/EnoStateDeviceBoxAdapter"
+ import {TubularDeviceBoxAdapter} from "./devices/instruments/TubularDeviceBoxAdapter"
+ import {NanoDeviceBoxAdapter} from "./devices/instruments/NanoDeviceBoxAdapter"
+ import {PlayfieldDeviceBoxAdapter} from "./devices/instruments/PlayfieldDeviceBoxAdapter"
+@@ -316,6 +318,7 @@ export class BoxAdapters implements Terminable {
+             visitModuleDelayBox: (box: ModuleDelayBox) => new ModuleDelayAdapter(this.#context, box),
+             visitModuleGainBox: (box: ModuleGainBox) => new ModuleGainAdapter(this.#context, box),
+             visitModuleMultiplierBox: (box: ModuleMultiplierBox) => new ModuleMultiplierAdapter(this.#context, box),
++            visitEnoStateDeviceBox: (box: EnoStateDeviceBox) => new EnoStateDeviceBoxAdapter(this.#context, box),
+             visitNeonDeviceBox: (box: NeonDeviceBox) => new NeonDeviceBoxAdapter(this.#context, box),
+             visitTubularDeviceBox: (box: TubularDeviceBox) => new TubularDeviceBoxAdapter(this.#context, box),
+             visitNanoDeviceBox: (box: NanoDeviceBox) => new NanoDeviceBoxAdapter(this.#context, box),
+diff --git a/packages/studio/adapters/src/DeviceManualUrls.ts b/packages/studio/adapters/src/DeviceManualUrls.ts
+index 87bd3d5..6a8cb6a 100644
+--- a/packages/studio/adapters/src/DeviceManualUrls.ts
++++ b/packages/studio/adapters/src/DeviceManualUrls.ts
+@@ -44,6 +44,7 @@ export namespace DeviceManualUrls {
+     export const InstrumentComposite = "manuals/devices/instruments/composite"
+     export const Vaporisateur = "manuals/devices/instruments/vaporisateur"
+     export const Neon = "manuals/devices/instruments/neon"
++    export const EnoState = "https://benwaar.github.io/music/opendaw-manual.html"
+     export const Tubular = "manuals/devices/instruments/tubular"
+     export const MIDIOutput = "manuals/devices/instruments/midioutput"
+     export const Soundfont = "manuals/devices/instruments/soundfont"
+diff --git a/packages/studio/adapters/src/factories/InstrumentBox.ts b/packages/studio/adapters/src/factories/InstrumentBox.ts
+index babf420..777d330 100644
+--- a/packages/studio/adapters/src/factories/InstrumentBox.ts
++++ b/packages/studio/adapters/src/factories/InstrumentBox.ts
+@@ -1,6 +1,7 @@
+ import {
+     ApparatDeviceBox,
+     CubedDeviceBox,
++    EnoStateDeviceBox,
+     KorpusDeviceBox,
+     NeonDeviceBox,
+     TubularDeviceBox,
+@@ -17,6 +18,7 @@ import {
+ export type InstrumentBox =
+     | ApparatDeviceBox
+     | CubedDeviceBox
++    | EnoStateDeviceBox
+     | KorpusDeviceBox
+     | TapeDeviceBox
+     | VaporisateurDeviceBox
+diff --git a/packages/studio/adapters/src/factories/InstrumentFactories.ts b/packages/studio/adapters/src/factories/InstrumentFactories.ts
+index 555a964..5075ffa 100644
+--- a/packages/studio/adapters/src/factories/InstrumentFactories.ts
++++ b/packages/studio/adapters/src/factories/InstrumentFactories.ts
+@@ -15,7 +15,8 @@ import {
+     SoundfontDeviceBox,
+     SoundfontFileBox,
+     TapeDeviceBox,
+-    VaporisateurDeviceBox
++    VaporisateurDeviceBox,
++    EnoStateDeviceBox
+ } from "@opendaw/studio-boxes"
+ import {byte, isDefined, Optional, UUID} from "@opendaw/lib-std"
+ import {ClassicWaveform} from "@opendaw/lib-dsp"
+@@ -199,6 +200,25 @@ export namespace InstrumentFactories {
+             })
+     }
+ 
++    export const EnoState: InstrumentFactory<void, EnoStateDeviceBox> = {
++        defaultName: "Eno State ZX",
++        defaultIcon: IconSymbol.Square,
++        briefDescription: "ZX Spectrum Beeper",
++        description: "ZX Spectrum 1-bit beeper synth with 4 engines: tone, duty cycle, noise, vibrato",
++        manualPage: DeviceManualUrls.EnoState,
++        trackType: TrackType.Notes,
++        create: (boxGraph: BoxGraph<BoxIO.TypeMap>,
++                 host: Field<Pointers.InstrumentHost | Pointers.AudioOutput>,
++                 name: string,
++                 icon: IconSymbol,
++                 _attachment?: void): EnoStateDeviceBox =>
++            EnoStateDeviceBox.create(boxGraph, UUID.generate(), box => {
++                box.label.setValue(name)
++                box.icon.setValue(IconSymbol.toName(icon))
++                box.host.refer(host)
++            })
++    }
++
+     export const Vaporisateur: InstrumentFactory<void, VaporisateurDeviceBox> = {
+         defaultName: "Vaporisateur",
+         defaultIcon: IconSymbol.Vaporisateur,
+@@ -330,7 +350,7 @@ export namespace InstrumentFactories {
+             })
+     }
+ 
+-    export const Named = {Apparat, Cubed, InstrumentComposite, Korpus, Neon, Tubular, MIDIOutput, Nano, Playfield, Soundfont, Tape, Vaporisateur, Wclap}
++    export const Named = {Apparat, Cubed, EnoState, InstrumentComposite, Korpus, Neon, Tubular, MIDIOutput, Nano, Playfield, Soundfont, Tape, Vaporisateur, Wclap}
+     export type Keys = keyof typeof Named
+     export const Sorted: ReadonlyArray<[Keys, InstrumentFactory]> = (Object.entries(Named) as Array<[Keys, InstrumentFactory]>)
+         .sort(([, a], [, b]) => a.defaultName.localeCompare(b.defaultName))
+diff --git a/packages/studio/forge-boxes/src/schema/devices/index.ts b/packages/studio/forge-boxes/src/schema/devices/index.ts
+index 0856315..1b297f1 100644
+--- a/packages/studio/forge-boxes/src/schema/devices/index.ts
++++ b/packages/studio/forge-boxes/src/schema/devices/index.ts
+@@ -50,6 +50,7 @@ import {SpielwerkDeviceBox} from "./midi-effects/SpielwerkDeviceBox"
+ import {ApparatDeviceBox} from "./instruments/ApparatDeviceBox"
+ import {CubedDeviceBox} from "./instruments/CubedDeviceBox"
+ import {KorpusDeviceBox} from "./instruments/KorpusDeviceBox"
++import {EnoStateDeviceBox} from "./instruments/EnoStateDeviceBox"
+ import {NoopInstrumentBox} from "./instruments/NoopInstrumentBox"
+ import {InstrumentCompositeBox} from "./instruments/InstrumentCompositeBox"
+ import {InstrumentCompositeCellBox} from "./instruments/InstrumentCompositeCellBox"
+@@ -116,6 +117,7 @@ export const DeviceDefinitions = [
+     ApparatDeviceBox,
+     CubedDeviceBox,
+     KorpusDeviceBox,
++    EnoStateDeviceBox,
+     NoopInstrumentBox,
+     InstrumentCompositeBox,
+     InstrumentCompositeCellBox,

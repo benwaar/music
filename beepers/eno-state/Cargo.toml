@@ -1,10 +1,10 @@
 [workspace]
-members = [".", "plugin", "web-piano", "xtask"]
+members = [".", "plugin", "xtask", "opendaw", "web-piano"]
 resolver = "2"
 
 [package]
 name = "eno-state-zx"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 description = "Eno State: Beepers — 1-bit ZX Spectrum beeper synth engines"
 license = "MIT"

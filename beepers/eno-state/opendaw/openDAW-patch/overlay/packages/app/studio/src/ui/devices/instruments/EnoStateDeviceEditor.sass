@@ -1,0 +1,131 @@
+@use "@/mixins"
+
+component
+  display: flex
+  column-gap: 1px
+  color: var(--color-dark)
+  @include mixins.Control
+
+  div.name
+    color: var(--color-shadow)
+    margin: 0 0 0 0.375em
+    font-size: 0.625em
+    white-space: nowrap
+
+  div.parameter-stack
+    display: grid
+    grid-template-columns: 4em 40px
+    grid-template-rows: auto 18px 18px
+    column-gap: 0.125em
+    row-gap: 0.25em
+    align-items: center
+    align-content: start
+    padding: 0 0 2px 0
+    background-color: color-mix(in srgb, var(--color) 3%, transparent)
+    --color: var(--color-shadow)
+
+    &.voice
+      --color: var(--color-cream)
+      grid-template-rows: auto auto 18px
+
+      .voicing-select
+        display: flex
+        grid-column: 1 / -1
+        justify-content: center
+        column-gap: 2px
+
+        > label
+          height: 16px
+          margin: 0
+          padding: 0 0.5em
+          font-size: 0.5625em
+          line-height: 16px
+
+        > input:not(:checked) + label
+          border: 0.5px solid transparent
+
+    &.engine, &.mode
+      grid-template-columns: auto
+      padding: 0 4px 4px 4px
+      justify-items: center
+
+      .engine-select, .mode-select
+        display: flex
+        flex-direction: column
+        row-gap: 2px
+
+        > label
+          height: 16px
+          min-width: 5.5em
+          margin: 0
+          padding: 0 0.5em
+          font-size: 0.5625em
+          line-height: 16px
+          white-space: nowrap
+          text-align: center
+
+        > input:not(:checked) + label
+          border: 0.5px solid transparent
+
+    &.presets
+      --color: var(--color-purple)
+      grid-template-columns: auto
+      grid-template-rows: auto auto
+      justify-items: center
+      padding: 0 4px 4px 4px
+
+      .preset-list
+        display: flex
+        flex-direction: column
+        row-gap: 2px
+
+        > button
+          min-width: 5.5em
+          height: 16px
+          padding: 0 0.5em
+          font-size: 0.5625em
+          cursor: pointer
+          color: var(--color-dark)
+          background: transparent
+          border: 0.5px solid var(--color-shadow)
+          border-radius: 2px
+
+          &:hover
+            background-color: color-mix(in srgb, var(--color) 30%, transparent)
+
+    &.engine
+      --color: var(--color-orange)
+      grid-template-rows: auto auto
+
+    &.mode
+      --color: var(--color-orange)
+      grid-template-rows: auto auto
+
+    &.duty
+      --color: var(--color-yellow)
+
+    &.noise
+      --color: var(--color-blue)
+
+    &.lfo
+      --color: var(--color-green)
+
+    &.pitch
+      --color: var(--color-cream)
+
+    &.envelope
+      --color: var(--color-green)
+      grid-template-rows: auto repeat(4, 18px)
+
+    // engine does not use these params
+    &.inactive > :not(.label)
+      opacity: 0.35
+      filter: grayscale(1)
+
+    > div.label
+      grid-column: 1 / -1
+      padding: 1px 4px
+      font-size: 9px
+      text-align: center
+      color: rgba(black, 0.8)
+      background-color: color-mix(in srgb, var(--color) 66%, black)

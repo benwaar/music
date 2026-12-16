@@ -41,7 +41,6 @@ fi
 step "TAP target — Z80 assembly tools"
 
 # pasmo (Z80 assembler)
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_TOOLS="$(cd "$SCRIPT_DIR/../.." && pwd)/_tools"
 if [ -x "$REPO_TOOLS/pasmo/pasmo" ]; then
   ok "pasmo (repo _tools)"

@@ -3,7 +3,7 @@
 Usage:
     python scripts/generate.py --checkpoint _data/checkpoints/epoch_0050.pt --n 5
     python scripts/generate.py --checkpoint _data/checkpoints/epoch_0050.pt --from-noise _data/noise/road.wav
-    python scripts/generate.py --checkpoint _data/checkpoints/epoch_0050.pt --from-image art-natural-noise/code/img1.png --strength 0.5
+    python scripts/generate.py --checkpoint _data/checkpoints/epoch_0050.pt --from-image path/to/image.png --strength 0.5
 """
 
 from __future__ import annotations

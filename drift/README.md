@@ -13,7 +13,7 @@ Ddrift covers **generative modelling via diffusion** — a fundamentally differe
 | **Noise schedules** | Linear vs cosine. How the corruption rate shapes what the model learns. | Hyperparameter design for any iterative refinement process |
 | **DDIM fast sampling** | Deterministic sampling, ODE connection. 1000 steps → 50 with same quality. | Inference optimisation — trading compute for quality at deploy time |
 | **Classifier-free guidance** | Conditional generation without a separate classifier. Drop labels during training, scale at inference. | Any conditional generation task (text-to-image, text-to-audio, guided search) |
-| **Non-Gaussian starting points** | What happens when you denoise from real-world noise instead of mathematical noise? | Extends the natural-noise art project into audio with formal diffusion theory |
+| **Non-Gaussian starting points** | What happens when you denoise from real-world noise instead of mathematical noise? | Extends the [natural-noise art project](https://github.com/benwaar/art/tree/main/natural-noise) into audio with formal diffusion theory |
 
 ### Why audio → finance
 

@@ -3,66 +3,30 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Music & Games AI Labs | David Benoy</title>
+    <title>Music, Games & Art AI Labs | David Benoy</title>
     <meta
       name="description"
       content="Music, synths, and AI — hands-on machine learning projects for audio, games, and finance."
     />
     <link rel="stylesheet" href="styles.css" />
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <style>
-      .hero-stats {
-        display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center;
-        margin-top: 16px; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.03em;
-      }
-      .hero-stat { color: var(--text-primary); }
-      .hero-sep { color: var(--text-secondary); opacity: 0.3; }
-      .featured-cards { display: flex; flex-direction: column; gap: 20px; }
-      .featured-card {
-        padding: 24px; border-radius: 10px;
-        background: linear-gradient(135deg, rgba(34,197,94,0.06) 0%, transparent 100%);
-        border: 1px solid rgba(34,197,94,0.12);
-      }
-      .featured-card .card-header { margin-bottom: 8px; }
-      .featured-card .stat { color: #22c55e; }
-      .compact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-      .compact-card {
-        padding: 20px; border-radius: 8px;
-        background-color: var(--bg-secondary); border: 1px solid rgba(128,128,128,0.1);
-      }
-      .compact-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 4px; }
-      .compact-card .tags { font-size: 0.7rem; margin-bottom: 8px; }
-      .compact-card p { font-size: 0.8rem; margin-bottom: 8px; }
-      .compact-card .stat { font-size: 0.75rem; }
-      .compact-card .link-row { gap: 6px; }
-      .compact-card .link-secondary { font-size: 0.7rem; padding: 4px 10px; }
-      @media (max-width: 480px) {
-        .compact-cards { grid-template-columns: 1fr; }
-      }
-      .tree-toggle {
-        background: none; border: 1px solid var(--text-secondary); color: var(--text-secondary);
-        padding: 6px 14px; border-radius: 4px; font-family: inherit; font-size: 0.8rem;
-        font-weight: 500; cursor: pointer; letter-spacing: 0.03em;
-        transition: all 0.15s;
-      }
-      .tree-toggle:hover { border-color: var(--text-primary); color: var(--text-primary); }
-      .tree-wrapper { display: none; }
-      .tree-wrapper.open { display: block; }
-    </style>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to content</a>
     <header class="container site-header">
-      <h1>Music & Games AI Labs</h1>
+      <a href="https://github.com/benwaar" class="avatar-link" target="_blank" rel="noopener" title="benwaar on GitHub">
+        <img src="logos/avatar.png" alt="benwaar on GitHub" width="72" height="72" />
+      </a>
+      <h1>Music, Games & Art AI Labs</h1>
       <p>
         Learning AI and ML by building things that make sound, play games, and solve real problems.
       </p>
       <div class="hero-stats">
-        <span class="hero-stat">10 projects</span>
+        <span class="hero-stat">11 projects</span>
         <span class="hero-sep">&middot;</span>
         <span class="hero-stat">3 live demos</span>
         <span class="hero-sep">&middot;</span>
-        <span class="hero-stat">7 architectures</span>
+        <span class="hero-stat">9 architectures</span>
         <span class="hero-sep">&middot;</span>
         <span class="hero-stat">Open source</span>
       </div>
@@ -160,6 +124,7 @@
               rel="noopener"
               >Explainers</a
             >
+            <a href="opendaw-manual.html" class="link-secondary">openDAW manual</a>
             <a href="presentations/beepers.pdf" class="link-secondary">Presentation</a>
           </div>
         </div>
@@ -330,6 +295,23 @@
         <div class="compact-card">
           <div class="card-header" style="margin-bottom: 4px;">
             <div>
+              <h3>Refract <span class="planned-badge">in progress</span></h3>
+              <div class="tags">MLP &middot; LUT &middot; regularisation &middot; visual &rarr; audio</div>
+            </div>
+          </div>
+          <p>
+            Learned tone and colour mappings turn one photograph into abstract
+            art, then image features drive pitch and gates. Part of the art repo.
+          </p>
+          <div class="link-row">
+            <a href="https://github.com/benwaar/art/tree/main/refract" class="link-secondary" target="_blank" rel="noopener">Idea</a>
+            <a href="https://github.com/benwaar/art" class="link-secondary" target="_blank" rel="noopener">Art repo</a>
+          </div>
+        </div>
+
+        <div class="compact-card">
+          <div class="card-header" style="margin-bottom: 4px;">
+            <div>
               <h3>Games: Akesi, Lipu &amp; Latent Spaces</h3>
               <div class="tags">Classic ML &middot; deep RL &middot; distillation &middot; multi-agent</div>
             </div>
@@ -384,6 +366,7 @@
           <tr><td><a href="https://github.com/benwaar/games" class="study-link latent-space">latent-space</a></td><td>Knowledge graphs, D3, interactive learning</td><td>—</td><td>AI/ML concept mapping, gap tracking</td></tr>
           <tr><td><a href="https://github.com/benwaar/games" class="study-link kaos9">lipu</a></td><td>TD learning, deep RL, distillation, quantisation</td><td>—</td><td>Sequence optimisation, edge deployment</td></tr>
           <tr><td><a href="https://github.com/benwaar/music/tree/main/prism" class="study-link prism">prism</a></td><td>VAE, cross-modal, agentic AI</td><td>Melody ↔ visual</td><td>Fraud detection, segmentation, agent-driven pipelines</td></tr>
+          <tr><td><a href="https://github.com/benwaar/art/tree/main/refract" class="study-link refract">refract</a></td><td>MLP / LUT tone mapping, smoothness vs fit</td><td>Photo → music control stream</td><td>Curve and score calibration, low-latency inference</td></tr>
           <tr><td><a href="https://github.com/benwaar/music/tree/main/signal-hunt" class="study-link signal-hunt">signal-hunt</a></td><td>CNN, RNN, classification</td><td>Sound recognition</td><td>Pattern detection in transactions</td></tr>
           <tr><td><a href="https://github.com/benwaar/tpp" class="study-link tpp">TPP</a></td><td>Transformers, RAG, evals</td><td>—</td><td>LLM tooling, quality gates</td></tr>
         </tbody>
@@ -424,6 +407,7 @@
                         <li><span class="tree-label">U-Net</span> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a></li>
                         <li><span class="tree-label">Autoencoder / VAE</span> <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a> <span class="tree-detail">VAE, latent spaces, representation learning, cross-modal mapping</span></li>
                         <li><span class="tree-label">GAN</span> <a href="https://github.com/benwaar/music/tree/main/bloom" class="tree-status bloom" target="_blank" rel="noopener">bloom</a> <span class="tree-detail">CycleGAN, domain translation, style transfer, conditional GAN, CTGAN, tabular synthesis</span></li>
+                        <li><span class="tree-label">Learned tone / colour mapping (MLP / LUT)</span> <a href="https://github.com/benwaar/art/tree/main/refract" class="tree-status refract" target="_blank" rel="noopener">refract</a> <span class="tree-detail">in progress: per-pixel MLP, 3D LUT, smoothness vs fit regularisation, <code>.cube</code> export</span></li>
                         <li><span class="tree-label">GNN</span> <a href="https://github.com/benwaar/games/tree/main/latent-space/gnn" class="tree-status latent-space" target="_blank" rel="noopener">Latent Space</a> <span class="tree-detail">node classification (F1 0.96), link prediction, community detection, text embeddings</span></li>
                       </ul>
                     </li>
@@ -525,7 +509,7 @@
                 <li><span class="tree-label">Computer vision</span> <span class="tree-status prior">prior ANPR work</span> <span class="tree-detail">ANPR — number plate recognition (professional)</span></li>
                 <li><span class="tree-label">Generative audio</span> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a></li>
                 <li><span class="tree-label">Multimodal (text to audio)</span> <a href="https://github.com/benwaar/music" class="tree-status chant" target="_blank" rel="noopener">chant</a></li>
-                <li><span class="tree-label">Cross-modal (audio to visual)</span> <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a> <span class="tree-detail">chromesthesia, shared latent spaces, audio↔visual</span></li>
+                <li><span class="tree-label">Cross-modal (audio ↔ visual)</span> <a href="https://github.com/benwaar/music/tree/main/prism" class="tree-status prism" target="_blank" rel="noopener">prism</a> <span class="tree-detail">chromesthesia, shared latent spaces, audio↔visual</span> <a href="https://github.com/benwaar/art/tree/main/refract" class="tree-status refract" target="_blank" rel="noopener">refract</a> <span class="tree-detail">in progress: visual → audio</span></li>
                 <li><span class="tree-label">NLP / LLM</span> <a href="https://github.com/benwaar/tpp" class="tree-status tpp" target="_blank" rel="noopener">TPP</a></li>
                 <li><span class="tree-label">Synthetic data</span> <a href="https://github.com/benwaar/music" class="tree-status drift" target="_blank" rel="noopener">drift</a> <a href="https://github.com/benwaar/music/tree/main/bloom" class="tree-status bloom" target="_blank" rel="noopener">bloom</a> <span class="tree-detail">diffusion generation, GAN tabular synthesis (CTGAN, CTAB-GAN, T-VAE-GAN)</span></li>
                 <li><span class="tree-label">AI knowledge mapping</span> <a href="latent-space/" class="tree-status latent-space">Latent Space</a> <span class="tree-detail">concept graph, timeline, quiz — track and test AI/ML understanding</span></li>
@@ -561,11 +545,11 @@
           >games</a
         >
         <a
-          href="https://github.com/benwaar/tpp"
+          href="https://github.com/benwaar/art"
           class="link-secondary"
           target="_blank"
           rel="noopener"
-          >systems</a
+          >art</a
         >
       </nav>
     </section>
