@@ -6,7 +6,7 @@ Learn GAN techniques by translating between chiptune chip types (SID ↔ AY ↔ 
 
 Bloom is a two-stage study project. Stage 1 uses audio (a forgiving, visual domain) to build GAN intuition. Stage 2 explores tabular GANs on safe datasets. The goal is to understand the techniques well enough to inform future synthetic-data work in finance — that work happens elsewhere, not here.
 
-### Stage 1: Audio GANs
+### Stage 1: Audio GANs (COMPLETE)
 
 | Concept | What | Why it matters |
 |---------|------|----------------|
@@ -15,7 +15,7 @@ Bloom is a two-stage study project. Stage 1 uses audio (a forgiving, visual doma
 | **Style transfer** | Learning what makes a chip type sound the way it does | Capturing statistical "style" of real data |
 | **Spectrogram manipulation** | Builds on drift's spectrogram pipeline | 2D tensor processing, shared with time-series |
 
-### Stage 2: Tabular GANs
+### Stage 2: Tabular GANs (PLANNED)
 
 | Concept | What | Why it matters |
 |---------|------|----------------|
@@ -25,15 +25,6 @@ Bloom is a two-stage study project. Stage 1 uses audio (a forgiving, visual doma
 | **VAE-GAN hybrid** | Combining VAE (from Prism) + GAN for tabular data | T-VAE-GAN produces best-in-class synthetic tables |
 | **Synthetic data evaluation** | Statistical similarity, ML utility, privacy metrics | How to know if synthetic data is good enough |
 
-### Learning progression
-
-```
-signal-hunt  → spectrograms as images, CNN/RNN on audio
-drift        → generative models (diffusion), noise → signal, spectrogram pipeline
-Prism        → VAE, latent spaces, sampling, generation quality
-Bloom        → GANs (audio first, then tabular), conditional generation, evaluation
-Sim spike    → Apply to synthetic fund data (trades, positions, NAVs, edge cases)
-```
 
 ## Audio domain translation
 
@@ -77,15 +68,6 @@ The techniques studied here map directly to problems in fund management and bank
 - **Domain adaptation** — models trained on one market or region translated to another, same CycleGAN concept with different domains
 - **Privacy-safe sharing** — synthetic data that preserves statistical properties without leaking real records
 
-## Sibling Projects
-
-| Project | ML Domain | What Bloom inherits |
-|---------|-----------|---------------------|
-| signal-hunt | CNN, RNN, audio classification | Spectrogram processing, audio-as-image |
-| drift | Diffusion models, U-Net | **54k spectrogram segments, mel-spec pipeline, Griffin-Lim vocoder** |
-| prism | Autoencoder/VAE, cross-modal learning | VAE for the VAE-GAN hybrid, conditioning labels (159-dim) |
-| chant | LoRA fine-tuning | Conditional generation concepts |
-| beepers | 1-bit synthesis | Chip engine used by drift's render pipeline |
 
 ## Claude Code skills
 
