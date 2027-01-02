@@ -26,6 +26,7 @@ Everything is inspectable and hackable.
 | 5 | [Prism](prism/) | Cross-modal VAE — melody ↔ visual mapping inspired by chromesthesia | — | done |
 | 6 | [Bloom](bloom/) | Chiptune → full production via GAN domain translation | Beepers | in progress |
 
+> **Prism research draft:** A diagnostic study comparing learned GRU-VAE melody spaces with theory-driven features — [read the working draft](prism/docs/draft-paper-auditing-learned-vs-theory-driven-melody-spaces.md).
 
 ---
 

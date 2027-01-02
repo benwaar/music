@@ -6,6 +6,8 @@ We train a Variational Autoencoder (VAE) on real melody data to learn a latent s
 
 **[Live demo](https://benwaar.github.io/music/prism/)** — pick a melody and watch the model paint it (runs in-browser via ONNX Runtime WASM).
 
+> **Research draft (in progress):** Framing a *Journal of New Music Research* (JNMR) diagnostic note comparing GRU-VAE latent geometries against `melody-features` under leakage-free splits and augmentation/KL ablations — see [DRAFT.md](docs/draft-paper-auditing-learned-vs-theory-driven-melody-spaces.md) (open to collaborators).
+
 See [explainers/prism-vision.md](explainers/prism-vision.md) for the full concept.
 
 ## Concepts covered

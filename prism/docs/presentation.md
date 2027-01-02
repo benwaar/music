@@ -66,7 +66,7 @@ style: |
 
 **Cross-modal learning — audio to visual through shared latent spaces**
 
-A VAE (variational autoencoder) that learns what melodies look like, inspired by chromesthesia.
+A small neural model (VAE variational autoencoder) that learns what melodies look like, inspired by chromesthesia.
 
 ---
 
@@ -74,24 +74,22 @@ A VAE (variational autoencoder) that learns what melodies look like, inspired by
 
 Some people genuinely see colour when they hear music. It's called **chromesthesia** — a form of synaesthesia where sound triggers a visual experience. A C major chord might look golden; a minor key might feel deep blue.
 
-This isn't metaphor. Neuroscience research shows these cross-modal associations are consistent within individuals — the same person sees the same colours for the same sounds, every time. The mappings are personal but stable.
+This isn't metaphor. Neuroscience research shows these cross-modal associations are consistent within individuals — the same person sees the same colours for the same sounds, every time.
 
-**The inspiration:** if the brain can build a bridge between sound and colour, can a neural network learn one too? Not by copying human mappings, but by discovering its own — from the structure of the music itself.
-
-That's what Prism does.
+**The research question:** if the brain can build a bridge between sound and colour, how does a learned musical map compare with music-theory rules?
 
 ---
 
-## The vision
+## The vision — a map of musical "vibe"
 
-Multimodal AI translates between images, text, and audio through **latent spaces** — shared internal representations where meaning is encoded as geometry. That's how an LLM takes a sunset image and writes music inspired by it that just fits. Powerful, but opaque.
+Multimodal AI translates between images, text, and audio through **latent spaces** — shared internal maps where meaning sits as geometry. That's how an LLM takes a sunset image and writes music that fits. Powerful, but opaque.
 
-Prism makes this visible. We built a small neural network that compresses melodies into a 32-dimensional space we can inspect, walk through, and sample from. Then we mapped it to colour.
+Prism makes this inspectable. We built a compact model that compresses melodies into a 32-dimensional space we can plot, walk through, and compare against music-theory features.
 
-**What we proved:**
-- Similar melodies cluster together by feel, not by notes
-- A second network learned to translate melody feel into colour, brightness, and motion
-- The same dimensions art historians found in Rothko's work emerged independently from the data
+**Early signals observed:**
+- Similar melodies often group by feel, not just raw notes
+- A visual head maps melody representations into colour, energy, and motion
+- High-level visual dimensions echo art-historical descriptors — worth testing rigorously, not claiming as proof
 
 ---
 
@@ -99,37 +97,39 @@ Prism makes this visible. We built a small neural network that compresses melodi
 
 ![bg right:55% contain](images/demo_rothko.png)
 
-Each melody produces a unique Rothko-style colour field painting.
+Each melody renders as a Rothko-style colour field painting in the browser.
 
 **Where it goes:**
-- Personalised chromesthesia — calibrate to how *you* experience sound ↔ colour
-- Reverse direction — feed in a painting, get a melody back
-- The pattern transfers to any cross-modal domain
+- Audit learned embeddings before any listener study
+- Test whether personal chromesthesia aligns with model geometry
+- Reverse direction: explore painting-to-melody mappings
 
 ---
 
-A VAE (variational autoencoder) is a generative neural network that compresses data into a smooth, probabilistic latent space and reconstructs or generates new data from it. We trained one to compress melodies into a meaningful latent space, then mapped that space to visual parameters.
+## Inside the prism — the sketch-artist VAE
 
-The name comes from a prism splitting light — here we split audio through a visual lens.
+Think of a **VAE** (variational autoencoder) as a sketch artist with a tiny notebook: it squashes a melody down to shorthand notes, then redraws it from memory — leaving enough room to slide smoothly between songs.
 
-| Component | Detail |
-|-----------|--------|
-| **Architecture** | VAE encoder/decoder on melody sequences |
-| **Latent space** | Learned compression — similar melodies cluster together |
-| **Cross-modal head** | Maps latent vectors to colour, energy, motion |
-| **Data** | Labelled melody JSONs with 7 semantic dimensions |
-| **Inspiration** | Chromesthesia — hearing colour, seeing sound |
+The name comes from a prism splitting light; here we inspect melodies through a visual lens.
+
+| Component | Plain-English Role |
+|-----------|--------------------|
+| **Encoder / decoder** | Compresses and reconstructs melody sequences |
+| **Latent space** | Smooth "map of vibe" — similar pieces sit closer |
+| **Visual head** | Translates vectors into colour, energy, and motion |
+| **Data** | 956 validated Lakh MIDI melodies (~3,800 augmented) |
+| **Inspiration** | Chromesthesia — sound-to-colour associations |
 
 ---
 
 ## Why a VAE?
 
-A Variational Autoencoder learns to compress data into a smooth, continuous space. Unlike a plain autoencoder, the VAE's latent space is *structured* — you can walk between points and get meaningful interpolations.
+A smooth latent space lets you move between ideas without hard-coded rules — useful for exploring cross-modal links and testing where models break.
 
-- **Encode** — a melody goes in, a compact latent vector comes out
-- **Decode** — a latent vector goes in, a melody comes out
-- **Interpolate** — blend two melodies smoothly by moving between their vectors
-- **Sample** — pick a random point in latent space, decode a new melody
+- **Encode** — turn a melody into a compact coordinate
+- **Decode** — redraw a melody from a coordinate
+- **Interpolate** — blend two melodies smoothly along the map
+- **Sample** — pick a new coordinate to generate a candidate melody
 
 This is the foundation for cross-modal mapping: if the latent space captures musical meaning (mood, energy, rhythm), a second network can learn to translate that meaning into visual parameters.
 
